@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Apex Esport - Profile</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{overflow-x:hidden;width:100%}
+        body{min-height:100vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;overflow-x:hidden;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));width:100%;max-width:100vw}
+        .particles{position:fixed;width:100%;height:100%;z-index:0;top:0;left:0;pointer-events:none;max-width:100vw;overflow:hidden}
+        .particle{position:absolute;background:rgba(0,191,255,0.15);border-radius:50%;animation:floatUp 15s infinite linear}
+        @keyframes floatUp{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) translateX(80px);opacity:0}}
+        .header{position:sticky;top:0;z-index:100;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,191,255,0.2);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .header-left{display:flex;align-items:center;gap:12px}
+        .header-logo{width:45px;height:45px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 10px rgba(0,191,255,0.6));animation:logoPulse 3s ease-in-out infinite}
+        @keyframes logoPulse{0%,100%{box-shadow:0 0 10px rgba(0,191,255,0.3)}50%{box-shadow:0 0 25px rgba(0,191,255,0.6)}}
+        .header-name{font-size:20px;font-weight:700;background:linear-gradient(90deg,#00bfff,#0066cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+        .back-btn{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);color:#00bfff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;transition:all .3s ease;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+        .back-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff;transform:scale(1.05)}
+        .container{max-width:600px;margin:0 auto;padding:20px 16px}
+        .profile-card{background:rgba(15,15,25,0.9);border:1px solid rgba(0,191,255,0.15);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .profile-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+        .profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#00bfff,#0066cc);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;box-shadow:0 0 20px rgba(0,191,255,0.4)}
+        .profile-info{flex:1}
+        .profile-name{font-size:22px;font-weight:700;color:#fff;margin-bottom:4px}
+        .profile-email{font-size:14px;color:rgba(255,255,255,0.5)}
+        .form-group{margin-bottom:16px}
+        .form-group label{display:block;color:#00bfff;font-size:13px;margin-bottom:6px;font-weight:500}
+        .form-group input{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(0,191,255,0.3);border-radius:10px;color:#fff;font-size:15px;transition:all .3s ease;outline:none;font-family:inherit}
+        .form-group input:focus{border-color:#00bfff;box-shadow:0 0 12px rgba(0,191,255,0.2)}
+        .form-group input:disabled{background:rgba(255,255,255,0.02);color:rgba(255,255,255,0.4);cursor:not-allowed}
+        .action-buttons{display:flex;gap:12px;margin-top:24px}
+        .btn{flex:1;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s ease;border:none;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+        .btn-edit{background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff}
+        .btn-edit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,191,255,0.4)}
+        .btn-save{background:linear-gradient(135deg,#00cc66,#00994d);color:#fff;display:none}
+        .btn-save:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,204,102,0.4)}
+        .btn-logout{background:rgba(255,68,68,0.15);color:#ff6b6b;border:1px solid rgba(255,68,68,0.3)}
+        .btn-logout:hover{background:rgba(255,68,68,0.25);transform:translateY(-2px)}
+        .toast{position:fixed;top:20px;right:-350px;background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff;padding:18px 28px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:10000;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;opacity:0;transform:translateX(100%);transition:all .5s cubic-bezier(0.68,-0.55,0.265,1.55);max-width:400px}
+         .toast.show{opacity:1;transform:translateX(-10px);right:20px}
+         .toast.success{background:linear-gradient(135deg,#00cc66,#00994d)}
+         .toast.error{background:linear-gradient(135deg,#ff4444,#cc0000)}
+         .toast i{font-size:22px;flex-shrink:0}
+         /* Big Logout Notification */
+           .logout-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:10000}
+           .logout-overlay.active{display:block}
+           .logout-notification{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,rgba(255,68,68,0.15),rgba(255,68,68,0.05));border:2px solid rgba(255,68,68,0.4);border-radius:20px;padding:40px 50px;z-index:10001;text-align:center;backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(255,0,0,0.2),0 0 60px rgba(255,68,68,0.1);animation:logoutPopIn .3s ease;min-width:360px;max-width:90vw}
+           .logout-notification.active{display:flex;flex-direction:column;align-items:center}
+          @keyframes logoutPopIn{from{opacity:0;transform:translate(-50%,-50%) scale(0.8);}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+          .logout-notification-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ff4444,#cc0000);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;margin-bottom:20px;box-shadow:0 8px 30px rgba(255,68,68,0.4);animation:logoutPulse 2s ease-in-out infinite}
+          @keyframes logoutPulse{0%,100%{box-shadow:0 8px 30px rgba(255,68,68,0.4)}50%{box-shadow:0 8px 50px rgba(255,68,68,0.7)}}
+          .logout-notification-icon i{animation:logoutShake .5s ease-in-out}
+          @keyframes logoutShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+          .logout-notification-title{font-size:22px;font-weight:700;color:#ff6b6b;margin-bottom:8px;letter-spacing:0.5px}
+          .logout-notification-message{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:28px;line-height:1.6;max-width:300px}
+          .logout-notification-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+          .logout-notif-btn{padding:14px 36px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s ease;font-family:inherit;border:none;letter-spacing:0.5px}
+          .logout-notif-btn.no{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.15)}
+          .logout-notif-btn.no:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px)}
+          .logout-notif-btn.yes{background:linear-gradient(135deg,#ff4444,#cc0000);color:#fff;box-shadow:0 4px 20px rgba(255,68,68,0.4)}
+          .logout-notif-btn.yes:hover{box-shadow:0 6px 30px rgba(255,68,68,0.6);transform:translateY(-2px)}
+          .logout-notif-btn:active{transform:scale(0.97)}
+        @media(max-width:480px){.header{padding:10px 12px}.container{padding:14px 10px}.profile-card{padding:18px}.profile-name{font-size:18px}}
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Apex Esport Logo" class="header-logo">
+            <span class="header-name">Apex Esport</span>
+        </div>
+        <a href="home.html" class="back-btn"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div class="toast" id="toast"><i class="fas" id="toastIcon"></i><span id="toastMsg"></span></div>
+    
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">A</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="profileName">User Name</div>
+                    <div class="profile-email" id="profileEmail">user@example.com</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" disabled>
+            </div>
+            
+            <div class="form-group">
+                <label for="userName">Username</label>
+                <input type="text" id="userName" placeholder="Enter your username" disabled>
+            </div>
+            
+            <div class="form-group">
+                 <label for="email">Email</label>
+                 <input type="email" id="email" placeholder="Enter your email" disabled>
+             </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-edit" id="editBtn"><i class="fas fa-edit"></i> Edit Profile</button>
+                <button class="btn btn-save" id="saveBtn"><i class="fas fa-save"></i> Save Changes</button>
+                <button class="btn btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logout Confirmation Notification -->
+      <div class="logout-overlay" id="logoutOverlay"></div>
+      <div class="logout-notification" id="logoutModal">
+          <div class="logout-notification-icon"><i class="fas fa-sign-out-alt"></i></div>
+          <div class="logout-notification-title">Logout</div>
+          <div class="logout-notification-message">Are you sure you want to logout?<br>Your session will be ended.</div>
+          <div class="logout-notification-buttons">
+              <button class="logout-notif-btn no" id="logoutNoBtn">No, Stay</button>
+              <button class="logout-notif-btn yes" id="logoutYesBtn">Yes, Logout</button>
+          </div>
+      </div>
+     
+     <script>
+         // Create particles
+         function createParticles(){
+             var c=document.getElementById('particles'),n=30;
+             for(var i=0;i<n;i++){var p=document.createElement('div');p.classList.add('particle');
+             p.style.width=Math.random()*4+1+'px';p.style.height=p.style.width;
+             p.style.left=Math.random()*100+'vw';p.style.animationDuration=Math.random()*12+10+'s';
+             p.style.animationDelay=Math.random()*8+'s';c.appendChild(p)}
+         }
+         createParticles();
+         
+         // Load profile data from localStorage
+         function loadProfile(){
+             var profile=JSON.parse(localStorage.getItem('userProfile')||'{}');
+             document.getElementById('fullName').value=profile.fullName||'';
+             document.getElementById('userName').value=profile.userName||'';
+             document.getElementById('email').value=profile.email||'';
+             document.getElementById('profileName').textContent=profile.fullName||'User Name';
+             document.getElementById('profileEmail').textContent=profile.email||'user@example.com';
+             document.getElementById('profileAvatar').textContent=(profile.fullName||'U')[0].toUpperCase();
+         }
+         
+         // Show toast
+         function showToast(m,t){
+             var el=document.getElementById('toast'),ic=document.getElementById('toastIcon'),tx=document.getElementById('toastMsg');
+             el.className='toast '+(t||'');el.style.display='flex';
+             ic.className='fas '+(t==='success'?'fa-check-circle':'fa-exclamation-circle');
+             tx.textContent=m;setTimeout(function(){el.classList.add('show')},10);
+             setTimeout(function(){el.classList.remove('show')},3000);
+         }
+         
+         // Edit button
+           document.getElementById('editBtn').addEventListener('click',function(){
+               document.getElementById('fullName').disabled=false;
+               document.getElementById('userName').disabled=false;
+               this.style.display='none';
+               document.getElementById('saveBtn').style.display='flex';
+           });
+           
+          // Save button
+          document.getElementById('saveBtn').addEventListener('click',function(){
+              var fullName=document.getElementById('fullName').value.trim();
+              var userName=document.getElementById('userName').value.trim();
+              var email=document.getElementById('email').value.trim();
+              
+              if(!fullName||!userName||!email){
+                  showToast('Please fill all required fields','error');
+                  return;
+              }
+              
+              var profile=JSON.parse(localStorage.getItem('userProfile')||'{}');
+              profile.fullName=fullName;
+              profile.userName=userName;
+              profile.email=email;
+              localStorage.setItem('userProfile',JSON.stringify(profile));
+              
+              loadProfile();
+              document.getElementById('fullName').disabled=true;
+              document.getElementById('userName').disabled=true;
+              document.getElementById('email').disabled=true;
+              document.getElementById('editBtn').style.display='flex';
+              this.style.display='none';
+              showToast('Profile updated successfully','success');
+          });
+         
+         // Logout button
+           document.getElementById('logoutBtn').addEventListener('click',function(){
+               var logoutModal=document.getElementById('logoutModal');
+               var logoutOverlay=document.getElementById('logoutOverlay');
+               if(logoutModal){
+                   logoutModal.classList.add('active');
+                   logoutOverlay.classList.add('active');
+               } else {
+                   if(confirm('Are you sure you want to logout?')){
+                       localStorage.removeItem('userProfile');
+                       showToast('Account logged out successfully','success');
+                       setTimeout(function(){window.location.href='index.html'},1500);
+                   }
+               }
+           });
+
+           // Logout Modal Yes/No
+            var logoutModal=document.getElementById('logoutModal');
+            var logoutOverlay=document.getElementById('logoutOverlay');
+            if(logoutModal){
+                document.getElementById('logoutYesBtn').addEventListener('click',function(){
+                    localStorage.removeItem('userProfile');
+                    showToast('Account logged out successfully','success');
+                    logoutModal.classList.remove('active');
+                    logoutOverlay.classList.remove('active');
+                    setTimeout(function(){window.location.href='index.html'},1000);
+                });
+                document.getElementById('logoutNoBtn').addEventListener('click',function(){
+                    logoutModal.classList.remove('active');
+                    logoutOverlay.classList.remove('active');
+                });
+                logoutOverlay.addEventListener('click',function(){
+                    logoutModal.classList.remove('active');
+                    logoutOverlay.classList.remove('active');
+                });
+            }
+        
+         // Initialize
+          loadProfile();
+     </script>
+
+</body>
+</html>

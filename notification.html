@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Apex Esport - Notifications</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{overflow-x:hidden;width:100%}
+        body{min-height:100vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;overflow-x:hidden;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));width:100%;max-width:100vw}
+        .particles{position:fixed;width:100%;height:100%;z-index:0;top:0;left:0;pointer-events:none;max-width:100vw;overflow:hidden}
+        .particle{position:absolute;background:rgba(0,191,255,0.15);border-radius:50%;animation:floatUp 15s infinite linear}
+        @keyframes floatUp{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) translateX(80px);opacity:0}}
+        .header{position:sticky;top:0;z-index:100;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,191,255,0.2);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .header-left{display:flex;align-items:center;gap:12px}
+        .header-logo{width:45px;height:45px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 10px rgba(0,191,255,0.6));animation:logoPulse 3s ease-in-out infinite}
+        @keyframes logoPulse{0%,100%{box-shadow:0 0 10px rgba(0,191,255,0.3)}50%{box-shadow:0 0 25px rgba(0,191,255,0.6)}}
+        .header-name{font-size:20px;font-weight:700;background:linear-gradient(90deg,#00bfff,#0066cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+        .back-btn{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);color:#00bfff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;transition:all .3s ease;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+        .back-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff;transform:scale(1.05)}
+        .container{max-width:600px;margin:0 auto;padding:20px 16px}
+        .notification-card{background:rgba(15,15,25,0.9);border:1px solid rgba(0,191,255,0.15);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:all .2s ease;position:relative;overflow:hidden}
+        .notification-card:hover{border-color:rgba(0,191,255,0.3);transform:translateY(-2px)}
+        .notification-card.unread{border-left:3px solid #00bfff}
+        .notification-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+        .notification-icon{width:40px;height:40px;border-radius:50%;background:rgba(0,191,255,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;color:#00bfff;flex-shrink:0}
+        .notification-icon.success{background:rgba(0,204,102,0.15);color:#00cc66}
+        .notification-icon.warning{background:rgba(255,206,86,0.15);color:#ffce56}
+        .notification-icon.error{background:rgba(255,68,68,0.15);color:#ff4444}
+        .notification-title{font-size:15px;font-weight:600;color:#fff}
+        .notification-time{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+        .notification-message{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5}
+        .no-data{text-align:center;padding:40px 20px;color:rgba(255,255,255,0.3);font-size:14px}
+        .no-data i{font-size:48px;margin-bottom:12px;color:rgba(0,191,255,0.3)}
+        .clear-btn{background:rgba(255,68,68,0.15);border:1px solid rgba(255,68,68,0.3);color:#ff6b6b;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;transition:.3s;display:block;margin:20px auto 0;width:fit-content}
+        .clear-btn:hover{background:rgba(255,68,68,0.3)}
+        .toast{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff;padding:14px 22px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:10000;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;opacity:0;transform:translateX(100%);transition:all .4s ease-out}
+        .toast.show{opacity:1;transform:translateX(0)}
+        .toast.success{background:linear-gradient(135deg,#00cc66,#00994d)}
+        .toast.error{background:linear-gradient(135deg,#ff4444,#cc0000)}
+        @media(max-width:480px){.header{padding:10px 12px}.container{padding:14px 10px}.notification-card{padding:14px}}
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Apex Esport Logo" class="header-logo">
+            <span class="header-name">Apex Esport</span>
+        </div>
+        <a href="home.html" class="back-btn"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div class="toast" id="toast"><i class="fas" id="toastIcon"></i><span id="toastMsg"></span></div>
+    
+    <div class="container">
+        <div id="notificationList">
+            <div class="no-data" id="noData">
+                <i class="fas fa-bell-slash"></i>
+                <p>No notifications yet</p>
+            </div>
+        </div>
+        <button class="clear-btn" id="clearBtn" onclick="clearNotifications()"><i class="fas fa-trash"></i> Clear All Notifications</button>
+    </div>
+    
+    <script>
+        // Create particles
+        function createParticles(){
+            var c=document.getElementById('particles'),n=30;
+            for(var i=0;i<n;i++){var p=document.createElement('div');p.classList.add('particle');
+            p.style.width=Math.random()*4+1+'px';p.style.height=p.style.width;
+            p.style.left=Math.random()*100+'vw';p.style.animationDuration=Math.random()*12+10+'s';
+            p.style.animationDelay=Math.random()*8+'s';c.appendChild(p)}
+        }
+        createParticles();
+        
+        // Sample notifications
+        var sampleNotifications=[
+            {id:1,title:'Tournament Started',message:'PUBG Mobile Winter Cup has started! Join now to compete.',time:'2 min ago',type:'info',read:false},
+            {id:2,title:'Payment Confirmed',message:'Your entry fee for Solo Ranked Showdown has been confirmed.',time:'1 hour ago',type:'success',read:true},
+            {id:3,title:'New Message',message:'Admin: Your tournament registration is under review.',time:'3 hours ago',type:'info',read:false},
+            {id:4,title:'Tournament Reminder',message:'Squad Royale Battle starts in 30 minutes. Get ready!',time:'5 hours ago',type:'warning',read:true},
+            {id:5,title:'Prize Updated',message:'Winner prize for Duo Clash Championship has been increased to Rs. 35,000.',time:'1 day ago',type:'success',read:true}
+        ];
+        
+        // Load notifications from localStorage or use sample
+        function loadNotifications(){
+            var stored=localStorage.getItem('notifications');
+            if(stored){
+                return JSON.parse(stored);
+            }
+            localStorage.setItem('notifications',JSON.stringify(sampleNotifications));
+            return sampleNotifications;
+        }
+        
+        // Save notifications
+        function saveNotifications(notifs){
+            localStorage.setItem('notifications',JSON.stringify(notifs));
+        }
+        
+        // Get icon class based on type
+        function getIconClass(type){
+            var icons={info:'fa-info-circle',success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle'};
+            return icons[type]||'fa-info-circle';
+        }
+        
+        // Get icon style class
+        function getIconStyleClass(type){
+            return 'notification-icon '+type;
+        }
+        
+        // Render notifications
+        function renderNotifications(){
+            var notifs=loadNotifications();
+            var el=document.getElementById('notificationList');
+            var noData=document.getElementById('noData');
+            
+            if(notifs.length===0){
+                noData.style.display='block';
+                return;
+            }
+            noData.style.display='none';
+            
+            el.innerHTML='';
+            notifs.forEach(function(n){
+                var card=document.createElement('div');
+                card.className='notification-card'+(n.read?'':' unread');
+                card.innerHTML='<div class="notification-header">'+
+                    '<div class="'+getIconStyleClass(n.type)+'"><i class="fas '+getIconClass(n.type)+'"></i></div>'+
+                    '<div><div class="notification-title">'+n.title+'</div>'+
+                    '<div class="notification-time">'+n.time+'</div></div></div>'+
+                    '<div class="notification-message">'+n.message+'</div>';
+                el.appendChild(card);
+            });
+        }
+        
+        // Clear notifications
+        function clearNotifications(){
+            if(confirm('Clear all notifications?')){
+                localStorage.removeItem('notifications');
+                renderNotifications();
+                showToast('All notifications cleared','success');
+            }
+        }
+        
+        // Show toast
+        function showToast(m,t){
+            var el=document.getElementById('toast'),ic=document.getElementById('toastIcon'),tx=document.getElementById('toastMsg');
+            el.className='toast '+(t||'');el.style.display='flex';
+            ic.className='fas '+(t==='success'?'fa-check-circle':'fa-exclamation-circle');
+            tx.textContent=m;setTimeout(function(){el.classList.add('show')},10);
+            setTimeout(function(){el.classList.remove('show')},3000);
+        }
+        
+        // Initialize
+        renderNotifications();
+    </script>
+</body>
+</html>

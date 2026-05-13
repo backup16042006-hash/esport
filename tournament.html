@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Apex Esport - Join Tournament</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden;width:100%}
+body{min-height:100vh;background:linear-gradient(135deg,#0a0a0a,#1a1a2e,#16213e);font-family:'Segoe UI',Tahoma,sans-serif;color:#fff;overflow-x:hidden;padding-bottom:80px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));width:100%;max-width:100vw}
+.header{position:sticky;top:0;z-index:100;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,191,255,0.2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 10px rgba(0,191,255,0.6))}
+.header-name{font-size:19px;font-weight:700;background:linear-gradient(90deg,#00bfff,#0066cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.back-btn{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);color:#00bfff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;transition:.3s;display:inline-flex;align-items:center;gap:6px}
+.back-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff;transform:scale(1.05)}
+.container{max-width:600px;margin:0 auto;padding:20px 16px}
+.card{background:rgba(15,15,25,0.9);border:1px solid rgba(0,191,255,0.15);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.card h2{font-size:18px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 i{color:#00bfff}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge.solo{background:rgba(255,107,107,0.15);color:#ff6b6b;border:1px solid rgba(255,107,107,0.3)}
+.badge.duo{background:rgba(255,206,86,0.15);color:#ffce56;border:1px solid rgba(255,206,86,0.3)}
+.badge.squad{background:rgba(0,191,255,0.15);color:#00bfff;border:1px solid rgba(0,191,255,0.3)}
+.badge.card-num{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.detail-item{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.6)}
+.detail-item i{color:#00bfff;width:14px;text-align:center}
+.detail-item span{color:#fff;font-weight:600}
+.fee-box{background:rgba(0,191,255,0.08);border:1px solid rgba(0,191,255,0.2);border-radius:10px;padding:12px 14px;margin:12px 0;display:flex;align-items:center;gap:10px}
+.fee-box i{color:#ffce56;font-size:18px}
+.fee-label{color:rgba(255,255,255,0.6);font-size:12px}
+.fee-amount{color:#ffce56;font-size:18px;font-weight:700}
+.prizes-row{display:flex;gap:6px;margin:8px 0 12px}
+.prize-item{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)}
+.prize-rank{font-size:9px;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.prize-amount{font-size:12px;font-weight:700}
+.prize-1st .prize-rank,.prize-1st .prize-amount{color:#ffd700}
+.prize-2nd .prize-rank,.prize-2nd .prize-amount{color:#c0c0c0}
+.prize-3rd .prize-rank,.prize-3rd .prize-amount{color:#cd7f32}
+.time-row{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(0,191,255,0.08);border:1px solid rgba(0,191,255,0.15);border-radius:8px;font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:8px}
+.time-row i{color:#ffce56}
+.time-row strong{color:#ffce56}
+.accounts-section h3,.form-section h3{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.accounts-section h3 i,.form-section h3 i{color:#00bfff}
+.account-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin-bottom:10px}
+.account-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.account-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.easypaisa-icon{background:linear-gradient(135deg,#0066cc,#004499)}
+.jazzcash-icon{background:linear-gradient(135deg,#e6002d,#b80024)}
+.account-name-label{font-size:14px;font-weight:700}
+.account-type-label{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px}
+.account-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:13px}
+.account-row .label{color:rgba(255,255,255,0.5)}
+.account-row .value{font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
+.copy-btn{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);color:#00bfff;padding:3px 8px;border-radius:5px;cursor:pointer;font-size:10px;transition:.3s;display:inline-flex;align-items:center;gap:3px}
+.copy-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff}
+.copy-btn.copied{background:rgba(0,255,100,0.15);border-color:rgba(0,255,100,0.4);color:#00ff88}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;color:#00bfff;font-size:12px;margin-bottom:5px;font-weight:500}
+.form-group label .req{color:#ff6b6b}
+.form-group input,.form-group select{width:100%;padding:12px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(0,191,255,0.3);border-radius:8px;color:#fff;font-size:14px;outline:none;-webkit-appearance:none;font-family:inherit}
+.form-group select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300bfff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.form-group select option{background:#1a1a2e;color:#fff}
+.form-group input:focus,.form-group select:focus{border-color:#00bfff;box-shadow:0 0 12px rgba(0,191,255,0.2)}
+.form-group input::placeholder{color:rgba(255,255,255,0.3)}
+.form-group.error input,.form-group.error select{border-color:#ff6b6b}
+.err-msg{color:#ff6b6b;font-size:11px;margin-top:3px;display:none}
+.form-group.error .err-msg{display:block}
+.upload-area{border:2px dashed rgba(0,191,255,0.3);border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:rgba(255,255,255,0.02);position:relative;margin-bottom:4px}
+.upload-area:hover{border-color:#00bfff;background:rgba(0,191,255,0.05)}
+.upload-area.hv{border-color:#00ff88;background:rgba(0,255,100,0.05)}
+.upload-area i{font-size:28px;color:rgba(0,191,255,0.5);display:block;margin-bottom:6px}
+.upload-area.hv i{color:#00ff88}
+.upload-area .ut{font-size:12px;color:rgba(255,255,255,0.5)}
+.upload-area .ut span{color:#00bfff;font-weight:600}
+.upload-area input[type="file"]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file-pv{margin-top:8px;display:none}
+.file-pv img{max-width:100%;max-height:120px;border-radius:6px;border:1px solid rgba(0,191,255,0.3)}
+.file-pv .fn{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px}
+.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,#00bfff,#0066cc);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:.3s;position:relative;overflow:hidden;font-family:inherit;margin-top:6px}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left .5s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,191,255,0.4)}
+.submit-btn:hover::before{left:100%}
+.submit-btn:disabled{background:#555;cursor:not-allowed;transform:none;box-shadow:none}
+.submit-btn.loading{pointer-events:none}
+.submit-btn.loading .bt{display:none}
+.submit-btn.loading::after{content:'';position:absolute;width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;left:50%;top:50%;transform:translate(-50%,-50%)}
+@keyframes sp{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.success-box{display:none;background:rgba(15,15,25,0.9);border:1px solid rgba(0,255,100,0.3);border-radius:16px;padding:24px;margin-bottom:16px;text-align:center}
+.success-box.show{display:block;animation:fi .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.success-box .si{font-size:44px;color:#00ff88;margin-bottom:10px}
+.success-box h3{font-size:17px;font-weight:700;margin-bottom:4px}
+.success-box p{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px}
+.room-box{background:rgba(0,255,100,0.05);border:1px solid rgba(0,255,100,0.2);border-radius:10px;padding:14px;margin-bottom:12px}
+.room-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.room-row:last-child{border:none}
+.room-row .rl{font-size:12px;color:rgba(255,255,255,0.5)}
+.room-row .rv{font-size:15px;font-weight:700;color:#00ff88;display:flex;align-items:center;gap:6px}
+.toast{position:fixed;top:16px;right:16px;background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.3);z-index:10000;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;opacity:0;transform:translateX(100%);transition:.4s}
+.toast.show{opacity:1;transform:translateX(0)}
+.toast.success{background:linear-gradient(135deg,#00cc66,#00994d)}
+.toast.error{background:linear-gradient(135deg,#ff4444,#cc0000)}
+@media(max-width:480px){.container{padding:10px 8px}.card{padding:14px}.detail-grid{grid-template-columns:1fr}.prize-item{padding:6px 2px}.prize-rank{font-size:8px}.prize-amount{font-size:11px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="header-left">
+<img src="logo.png" alt="Logo" class="header-logo">
+<span class="header-name">Apex Esport</span>
+</div>
+<button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+</div>
+
+<div class="toast" id="toast"><i class="fas" id="toastIcon"></i><span id="toastMsg"></span></div>
+
+<div class="container">
+
+<div class="card" id="tDet"></div>
+
+<div class="card" id="accSec">
+<h3><i class="fas fa-money-check-alt"></i> Payment Account Details</h3>
+<div class="account-card">
+<div class="account-header">
+<div class="account-icon easypaisa-icon"><i class="fas fa-wallet"></i></div>
+<div><div class="account-name-label">EasyPaisa</div><div class="account-type-label">Mobile Account</div></div>
+</div>
+<div class="account-row"><span class="label">Account Number</span><span class="value">0300-1234567 <i class="fas fa-copy copy-btn" onclick="cp('0300-1234567',this)"></i></span></div>
+<div class="account-row"><span class="label">Account Name</span><span class="value">Apex Esport Official <i class="fas fa-copy copy-btn" onclick="cp('Apex Esport Official',this)"></i></span></div>
+</div>
+<div class="account-card">
+<div class="account-header">
+<div class="account-icon jazzcash-icon"><i class="fas fa-money-bill-wave"></i></div>
+<div><div class="account-name-label">JazzCash</div><div class="account-type-label">Mobile Account</div></div>
+</div>
+<div class="account-row"><span class="label">Account Number</span><span class="value">0300-7654321 <i class="fas fa-copy copy-btn" onclick="cp('0300-7654321',this)"></i></span></div>
+<div class="account-row"><span class="label">Account Name</span><span class="value">Apex Esport Official <i class="fas fa-copy copy-btn" onclick="cp('Apex Esport Official',this)"></i></span></div>
+</div>
+</div>
+
+<div class="card" id="formSec">
+<h3><i class="fas fa-user-plus"></i> Join Tournament</h3>
+<form id="jf" onsubmit="return false">
+<div class="form-group" id="fP"><label>Select Payment App <span class="req">*</span></label>
+<select id="payApp" required><option value="">-- Choose Payment Method --</option><option value="easypaisa">EasyPaisa</option><option value="jazzcash">JazzCash</option></select>
+<div class="err-msg" id="eP">Please select a payment app</div></div>
+
+<div class="form-group" id="fU"><label>Enter your UID Of PUBG Account <span class="req">*</span></label>
+<input type="text" id="uid" placeholder="e.g. 5678901234" required><div class="err-msg" id="eU">Please enter your PUBG UID</div></div>
+
+<div class="form-group" id="fN"><label>Enter your Account Name <span class="req">*</span></label>
+<input type="text" id="aname" placeholder="e.g. PlayerName" required><div class="err-msg" id="eN">Please enter your account name</div></div>
+
+<div class="form-group" id="fT"><label>Enter your Transaction ID <span class="req">*</span></label>
+<input type="text" id="tid" placeholder="e.g. TXN123456789" required><div class="err-msg" id="eT">Please enter your Transaction ID</div></div>
+
+<div class="form-group" id="fR"><label>Upload Transaction Receipt <span class="req">*</span></label>
+<div class="upload-area" id="upA">
+<i class="fas fa-cloud-upload-alt"></i>
+<div class="ut">Click or drag to upload receipt screenshot</div>
+<input type="file" id="rFile" accept="image/*" required>
+</div>
+<div class="file-pv" id="fPv"><img id="pImg" src=""><div class="fn" id="fNm"></div></div>
+<div class="err-msg" id="eR">Please upload your transaction receipt</div></div>
+
+<button type="submit" class="submit-btn" id="sBtn"><span class="bt">Submit Registration</span></button>
+</form>
+</div>
+
+<div class="success-box" id="sBox">
+<div class="si"><i class="fas fa-check-circle"></i></div>
+<h3>Registration Submitted!</h3>
+<p>Please wait while your form is under review.</p>
+<div class="room-box">
+<div class="room-row"><span class="rl">Room ID</span><span class="rv" id="rID">--</span></div>
+<div class="room-row"><span class="rl">Room Password</span><span class="rv" id="rPW">--</span></div>
+</div>
+<button class="submit-btn" style="background:linear-gradient(135deg,#00cc66,#00994d);max-width:280px;margin:0 auto" onclick="copyRoom()"><i class="fas fa-copy"></i>&nbsp; Copy Room Details</button>
+</div>
+
+</div>
+
+<script>
+var T=[
+{name:"PUBG Mobile Winter Cup",card:"T-2024-001",map:"Erangel",mode:"squad",players:100,fee:"Free",time:"2024-12-20 08:00 PM",p1:"Rs. 50,000",p2:"Rs. 25,000",p3:"Rs. 10,000"},
+{name:"Solo Ranked Showdown",card:"T-2024-002",map:"Sanhok",mode:"solo",players:50,fee:"Rs. 99",time:"2024-12-21 07:00 PM",p1:"Rs. 20,000",p2:"Rs. 10,000",p3:"Rs. 5,000"},
+{name:"Duo Clash Championship",card:"T-2024-003",map:"Miramar",mode:"duo",players:64,fee:"Rs. 149",time:"2024-12-22 09:00 PM",p1:"Rs. 30,000",p2:"Rs. 15,000",p3:"Rs. 7,000"},
+{name:"Squad Royale Battle",card:"T-2024-004",map:"Vikendi",mode:"squad",players:120,fee:"Rs. 199",time:"2024-12-23 10:00 PM",p1:"Rs. 75,000",p2:"Rs. 40,000",p3:"Rs. 20,000"},
+{name:"Solo Elimination Pro",card:"T-2024-005",map:"Karakin",mode:"solo",players:32,fee:"Rs. 49",time:"2024-12-24 06:00 PM",p1:"Rs. 15,000",p2:"Rs. 7,000",p3:"Rs. 3,000"},
+{name:"Duo Mayhem",card:"T-2024-006",map:"Taego",mode:"duo",players:40,fee:"Rs. 129",time:"2024-12-25 08:30 PM",p1:"Rs. 22,000",p2:"Rs. 11,000",p3:"Rs. 5,000"}
+];
+function gp(n){return new URLSearchParams(window.location.search).get(n)}
+function rd(){
+var cn=gp('card'),t=T.find(function(x){return x.card===cn}),e=document.getElementById('tDet');
+if(!t){e.innerHTML='<p style="color:#ff6b6b;text-align:center;padding:20px">Tournament not found</p>';return}
+var m=t.mode.charAt(0).toUpperCase()+t.mode.slice(1);
+e.innerHTML='<h2><i class="fas fa-trophy"></i> '+t.name+'</h2>'+
+'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+
+'<span class="badge '+t.mode+'">'+m+'</span><span class="badge card-num">Card #'+t.card+'</span></div>'+
+'<div class="detail-grid">'+
+'<div class="detail-item"><i class="fas fa-map-marked-alt"></i>Map: <span>'+t.map+'</span></div>'+
+'<div class="detail-item"><i class="fas fa-users"></i>Players: <span>'+t.players+'</span></div>'+
+'<div class="detail-item"><i class="fas fa-ticket"></i>Fee: <span>'+t.fee+'</span></div>'+
+'<div class="detail-item"><i class="fas fa-trophy"></i>Prizes: <span>3 Ranks</span></div></div>'+
+'<div class="fee-box"><i class="fas fa-coins"></i><div><div class="fee-label">Entry Fee</div><div class="fee-amount">'+t.fee+'</div></div></div>'+
+'<div class="prizes-row">'+
+'<div class="prize-item prize-1st"><div class="prize-rank">1st</div><div class="prize-amount">'+t.p1+'</div></div>'+
+'<div class="prize-item prize-2nd"><div class="prize-rank">2nd</div><div class="prize-amount">'+t.p2+'</div></div>'+
+'<div class="prize-item prize-3rd"><div class="prize-rank">3rd</div><div class="prize-amount">'+t.p3+'</div></div></div>'+
+'<div class="time-row"><i class="fas fa-clock"></i>Match starts at: <strong>'+t.time+'</strong></div>';
+}
+function cp(t,b){
+navigator.clipboard.writeText(t).then(function(){
+b.classList.add('copied');b.classList.remove('fa-copy');b.classList.add('fa-check');
+setTimeout(function(){b.classList.remove('copied');b.classList.add('fa-copy');b.classList.remove('fa-check')},1500);
+toast('Copied!','success');
+}).catch(function(){toast('Failed to copy','error')});
+}
+document.getElementById('rFile').addEventListener('change',function(e){
+var f=e.target.files[0],a=document.getElementById('upA'),p=document.getElementById('fPv');
+if(f){a.classList.add('hv');a.querySelector('.ut').textContent='✓ '+f.name;p.style.display='block';
+document.getElementById('pImg').src=URL.createObjectURL(f);document.getElementById('fNm').textContent=f.name;
+}else{a.classList.remove('hv');a.querySelector('.ut').textContent='Click or drag to upload receipt screenshot';p.style.display='none'}
+});
+document.getElementById('jf').addEventListener('submit',function(e){
+e.preventDefault();var ok=true;
+['P','U','N','T','R'].forEach(function(f){document.getElementById('f'+f).classList.remove('error')});
+var pa=document.getElementById('payApp').value,ui=document.getElementById('uid').value.trim(),
+na=document.getElementById('aname').value.trim(),ti=document.getElementById('tid').value.trim(),
+rf=document.getElementById('rFile').files[0];
+if(!pa){document.getElementById('fP').classList.add('error');ok=false}
+if(!ui){document.getElementById('fU').classList.add('error');ok=false}
+if(!na){document.getElementById('fN').classList.add('error');ok=false}
+if(!ti){document.getElementById('fT').classList.add('error');ok=false}
+if(!rf){document.getElementById('fR').classList.add('error');ok=false}
+if(!ok){toast('Please fill all required fields','error');return}
+var btn=document.getElementById('sBtn');btn.classList.add('loading');
+setTimeout(function(){
+btn.classList.remove('loading');
+document.getElementById('formSec').style.display='none';
+var rid=Math.random().toString(36).substring(2,8).toUpperCase(),rpw=Math.random().toString(36).substring(2,8).toUpperCase();
+document.getElementById('rID').innerHTML=rid+' <i class="fas fa-copy copy-btn" onclick="cp(\''+rid+'\',this)"></i>';
+document.getElementById('rPW').innerHTML=rpw+' <i class="fas fa-copy copy-btn" onclick="cp(\''+rpw+'\',this)"></i>';
+document.getElementById('sBox').classList.add('show');
+addHist(T.find(function(x){return x.card===gp('card')}),pa);
+toast('Please wait — your form is under review','success');
+},2500);
+});
+function addHist(t,pa){
+if(!t)return;
+var h=JSON.parse(localStorage.getItem('tHist')||'[]');
+h.unshift({
+name:t.name,card:t.card,mode:t.mode,fee:t.fee,time:t.time,
+date:new Date().toLocaleDateString(),status:'active',prize:'-',
+feePaid:true,paymentApp:pa,
+winners:null
+});
+localStorage.setItem('tHist',JSON.stringify(h));
+}
+function copyRoom(){
+var rid=document.getElementById('rID').textContent.trim().split(' ')[0],rpw=document.getElementById('rPW').textContent.trim().split(' ')[0];
+navigator.clipboard.writeText('Room ID: '+rid+'\nRoom Password: '+rpw).then(function(){toast('Room details copied!','success')}).catch(function(){toast('Failed to copy','error')});
+}
+function toast(m,t){
+var el=document.getElementById('toast'),ic=document.getElementById('toastIcon'),tx=document.getElementById('toastMsg');
+el.className='toast '+(t||'');el.style.display='flex';
+ic.className='fas '+(t==='success'?'fa-check-circle':'fa-exclamation-circle');
+tx.textContent=m;setTimeout(function(){el.classList.add('show')},10);
+setTimeout(function(){el.classList.remove('show')},3000);
+}
+function goBack(){window.history.length>1?window.history.back():window.location.href='home.html'}
+rd();
+</script>
+</body>
+</html>

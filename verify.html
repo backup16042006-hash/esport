@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Apex Esport - Verify Account</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 191, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Login Card */
+        .login-container {
+            z-index: 10;
+        }
+
+        .login-card {
+            background: rgba(15, 15, 25, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            width: 450px;
+            min-height: 350px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(0, 191, 255, 0.2),
+                inset 0 0 30px rgba(0, 191, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00bfff, transparent);
+            animation: scanline 3s infinite;
+        }
+
+        @keyframes scanline {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        /* Logo */
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.5));
+        }
+
+        /* Title */
+        .title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Timer */
+        .timer {
+            text-align: center;
+            color: #ff6b6b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .timer i {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .timer.expired {
+            color: #ff4757;
+        }
+
+        /* OTP Input */
+        .otp-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .otp-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 10px;
+            color: #ffffff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .otp-input:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+        }
+
+        .otp-input.expired {
+            border-color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+        }
+
+        /* Verify Button */
+        .verify-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.4);
+        }
+
+        .verify-btn:active {
+            transform: translateY(0);
+        }
+
+        .verify-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .verify-btn:hover::before {
+            left: 100%;
+        }
+
+        .verify-btn:disabled {
+            background: linear-gradient(135deg, #666, #444);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Resend Link */
+        .resend-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .resend-link a {
+            color: #00bfff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .resend-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .resend-link.disabled a {
+            color: #666;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        /* Back to Login */
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #00bfff;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: -300px;
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                right: 20px;
+            }
+        }
+
+        .notification.hide {
+            animation: slideOut 0.5s ease-in forwards;
+        }
+
+        @keyframes slideOut {
+            to {
+                right: -300px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-card {
+                width: 90%;
+                min-width: 280px;
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .otp-input {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .login-card {
+                width: 80%;
+                max-width: 400px;
+                padding: 25px;
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                align-items: flex-start;
+                padding-top: 20px;
+            }
+
+            .login-card {
+                min-height: auto;
+                padding: 20px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .otp-input {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="logo.png" alt="Apex Esport Logo" class="logo-img">
+            </div>
+
+            <!-- Title -->
+            <h1 class="title">Verify Account</h1>
+            <p class="subtitle">Enter the 3-digit code sent to your email</p>
+
+            <!-- Timer -->
+            <div class="timer" id="timer">
+                <i class="fas fa-clock"></i>
+                <span id="timerText">01:00</span>
+            </div>
+
+            <!-- Verify Form -->
+            <form id="verifyForm">
+                <!-- OTP Input -->
+                <div class="otp-group">
+                    <input type="text" class="otp-input" id="otp1" maxlength="1" required>
+                    <input type="text" class="otp-input" id="otp2" maxlength="1" required>
+                    <input type="text" class="otp-input" id="otp3" maxlength="1" required>
+                </div>
+
+                <!-- Verify Button -->
+                <button type="submit" class="verify-btn" id="verifyBtn">Verify</button>
+
+                <!-- Resend Link -->
+                <div class="resend-link" id="resendLink">
+                    <a href="#" id="resendBtn">Resend Code</a>
+                </div>
+
+                <!-- Back to Login -->
+                <div class="back-link">
+                    <a href="signup.html"><i class="fas fa-arrow-left"></i> Back to Signup</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Timer variables
+        let timeLeft = 60; // 1 minute in seconds
+        let timerInterval;
+        const timerElement = document.getElementById('timerText');
+        const timerContainer = document.getElementById('timer');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const resendLink = document.getElementById('resendLink');
+        const otpInputs = document.querySelectorAll('.otp-input');
+
+        // Format time as MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update timer display
+        function updateTimer() {
+            timerElement.textContent = formatTime(timeLeft);
+            
+            if (timeLeft <= 10) {
+                timerContainer.classList.add('expired');
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerContainer.classList.add('expired');
+                timerElement.textContent = 'EXPIRED';
+                disableOTPInputs();
+                verifyBtn.disabled = true;
+                resendLink.classList.add('disabled');
+            }
+        }
+
+        // Disable OTP inputs when timer expires
+        function disableOTPInputs() {
+            otpInputs.forEach(input => {
+                input.classList.add('expired');
+                input.disabled = true;
+            });
+        }
+
+        // Enable OTP inputs
+        function enableOTPInputs() {
+            otpInputs.forEach(input => {
+                input.classList.remove('expired');
+                input.disabled = false;
+            });
+            verifyBtn.disabled = false;
+            resendLink.classList.remove('disabled');
+            timerContainer.classList.remove('expired');
+        }
+
+        // Start countdown timer
+        function startTimer() {
+            timeLeft = 60;
+            updateTimer();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+            }, 1000);
+        }
+
+        // OTP input navigation
+        otpInputs.forEach((input, index) => {
+            // Handle input
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                
+                // Only allow numbers
+                e.target.value = value.replace(/[^0-9]/g, '');
+                
+                // Move to next input if value is entered
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+                
+                // Auto-submit when all fields are filled
+                if (Array.from(otpInputs).every(inp => inp.value.length === 1)) {
+                    const otp = Array.from(otpInputs).map(inp => inp.value).join('');
+                    console.log('OTP entered:', otp);
+                    // Here you would typically send the OTP to server for verification
+                }
+            });
+
+            // Handle backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+
+            // Handle paste
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').slice(0, 3).replace(/[^0-9]/g, '');
+                
+                if (pasteData.length === 3) {
+                    otpInputs.forEach((inp, i) => {
+                        inp.value = pasteData[i] || '';
+                    });
+                    otpInputs[2].focus();
+                    
+                    // Auto-submit
+                    const otp = Array.from(otpInputs).map(inp => inp.value).join('');
+                    console.log('OTP entered:', otp);
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('verifyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (timeLeft <= 0) {
+                showNotification('Code expired. Please request a new one.', false);
+                return;
+            }
+            
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            
+            if (otp.length !== 3) {
+                showNotification('Please enter all 3 digits', false);
+                return;
+            }
+            
+            // Simulate verification (replace with actual API call)
+            console.log('Verifying OTP:', otp);
+            showNotification('Verification successful!', true);
+            
+            // Redirect to home page after successful verification
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1500);
+        });
+
+        // Resend code
+        document.getElementById('resendBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            if (resendLink.classList.contains('disabled')) {
+                return;
+            }
+            
+            // Reset timer
+            startTimer();
+            enableOTPInputs();
+            
+            // Clear OTP inputs
+            otpInputs.forEach(input => input.value = '');
+            otpInputs[0].focus();
+            
+            showNotification('New code sent to your email!', true);
+            
+            // Here you would typically call an API to resend the code
+            console.log('Resending code...');
+        });
+
+        // Show notification
+        function showNotification(message, isSuccess) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.background = isSuccess 
+                ? 'linear-gradient(135deg, #00bfff, #0066cc)'
+                : 'linear-gradient(135deg, #ff6b6b, #ff4757)';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('hide');
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            startTimer();
+            otpInputs[0].focus();
+        });
+    </script>
+</body>
+</html>

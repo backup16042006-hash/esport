@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Apex Esport - Home</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Prevent horizontal scroll */
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+            /* Safe area insets for notched devices */
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Notch/Dynamic Island safe areas */
+        @supports (padding: max(12px, env(safe-area-inset-left))) {
+            .header {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+            }
+
+            .bottom-navbar {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-bottom: max(12px, env(safe-area-inset-bottom));
+            }
+
+            .search-section {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+            }
+
+            .tournaments-section {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.6));
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 191, 255, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(0, 191, 255, 0.6); }
+        }
+
+        .header-name {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00bfff, #0066cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: #00bfff;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .header-icon:hover {
+            background: rgba(0, 191, 255, 0.25);
+            border-color: #00bfff;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+        }
+
+        .header-icon .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ff4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(15, 15, 25, 0.9);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-section {
+            padding: 20px;
+            background: rgba(15, 15, 25, 0.8);
+            border-bottom: 1px solid rgba(0, 191, 255, 0.1);
+        }
+
+        .search-bar-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(0, 191, 255, 0.5);
+            font-size: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #888;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: #00bfff;
+            color: #00bfff;
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+        }
+
+        .filter-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .search-btn {
+            margin-left: auto;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.4);
+        }
+
+        /* ===== AD BANNER ===== */
+         .ad-banner {
+             background: linear-gradient(135deg, rgba(0, 191, 255, 0.15), rgba(0, 102, 204, 0.1));
+             border: 1px solid rgba(0, 191, 255, 0.25);
+             border-radius: 14px;
+             padding: 16px 20px;
+             margin: 16px 20px;
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             gap: 12px;
+             position: relative;
+             overflow: hidden;
+         }
+
+         .ad-banner::before {
+             content: '';
+             position: absolute;
+             top: -50%;
+             left: -50%;
+             width: 200%;
+             height: 200%;
+             background: radial-gradient(circle, rgba(0, 191, 255, 0.08) 0%, transparent 70%);
+             animation: adGlow 6s ease-in-out infinite;
+         }
+
+         @keyframes adGlow {
+             0%, 100% { transform: translate(0, 0); }
+             50% { transform: translate(20px, 10px); }
+         }
+
+         .ad-banner-content {
+             display: flex;
+             align-items: center;
+             gap: 14px;
+             z-index: 1;
+         }
+
+         .ad-banner-icon {
+             width: 48px;
+             height: 48px;
+             border-radius: 12px;
+             background: linear-gradient(135deg, #00bfff, #0066cc);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             font-size: 22px;
+             color: #fff;
+             flex-shrink: 0;
+             box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+         }
+
+         .ad-banner-text {
+             display: flex;
+             flex-direction: column;
+             gap: 2px;
+         }
+
+         .ad-banner-title {
+             font-size: 15px;
+             font-weight: 700;
+             color: #fff;
+             letter-spacing: 0.3px;
+         }
+
+         .ad-banner-subtitle {
+             font-size: 12px;
+             color: rgba(255, 255, 255, 0.6);
+             font-weight: 400;
+         }
+
+         .ad-banner-btn {
+             padding: 10px 22px;
+             background: linear-gradient(135deg, #00bfff, #0066cc);
+             border: none;
+             border-radius: 10px;
+             color: #fff;
+             font-size: 13px;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.3s ease;
+             z-index: 1;
+             flex-shrink: 0;
+             font-family: inherit;
+             letter-spacing: 0.3px;
+         }
+
+         .ad-banner-btn:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+         }
+
+         .ad-banner-btn:active {
+             transform: translateY(0);
+         }
+
+         /* ===== TOURNAMENT CARDS ===== */
+        .tournaments-section {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: #00bfff;
+        }
+
+        .tournament-card {
+            background: rgba(15, 15, 25, 0.9);
+            border: 1px solid rgba(0, 191, 255, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            /* Prevent overflow */
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tournament-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00bfff, #0066cc, #00bfff);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tournament-card:hover {
+            border-color: rgba(0, 191, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 191, 255, 0.1);
+        }
+
+        .tournament-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .tournament-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .tournament-card-number {
+            font-size: 12px;
+            color: rgba(0, 191, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .tournament-mode {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mode-solo {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .mode-duo {
+            background: rgba(255, 206, 86, 0.15);
+            color: #ffce56;
+            border: 1px solid rgba(255, 206, 86, 0.3);
+        }
+
+        .mode-squad {
+            background: rgba(0, 191, 255, 0.15);
+            color: #00bfff;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .detail-item i {
+            color: #00bfff;
+            width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .detail-item span {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .card-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: rgba(0, 191, 255, 0.08);
+            border: 1px solid rgba(0, 191, 255, 0.15);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .card-time i {
+            color: #ffce56;
+            font-size: 16px;
+        }
+
+        .card-time strong {
+            color: #ffce56;
+        }
+
+        .card-prizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .prize-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .prize-item .prize-rank {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .prize-item .prize-amount {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .prize-1st .prize-rank { color: #ffd700; }
+        .prize-1st .prize-amount { color: #ffd700; }
+        .prize-2nd .prize-rank { color: #c0c0c0; }
+        .prize-2nd .prize-amount { color: #c0c0c0; }
+        .prize-3rd .prize-rank { color: #cd7f32; }
+        .prize-3rd .prize-amount { color: #cd7f32; }
+
+        .join-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.4);
+        }
+
+        .join-btn:hover::before {
+            left: 100%;
+        }
+
+        .join-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== BOTTOM NAVBAR ===== */
+        .bottom-navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 15, 25, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 191, 255, 0.2);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0 12px;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #00bfff;
+        }
+
+        .nav-item:hover i {
+            transform: translateY(-3px);
+        }
+
+        .nav-item.active {
+            color: #00bfff;
+        }
+
+        .nav-item.active i {
+            animation: navBounce 0.6s ease;
+        }
+
+        @keyframes navBounce {
+            0% { transform: scale(1) translateY(0); }
+            30% { transform: scale(1.2) translateY(-5px); }
+            60% { transform: scale(0.95) translateY(2px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        /* Navbar indicator glow */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            width: 20px;
+            height: 3px;
+            background: linear-gradient(90deg, #00bfff, #0066cc);
+            border-radius: 3px;
+            animation: indicatorPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes indicatorPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 5px rgba(0, 191, 255, 0.5); }
+            50% { opacity: 0.6; box-shadow: 0 0 15px rgba(0, 191, 255, 0.8); }
+        }
+
+        /* Navbar hover animation */
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00bfff, #0066cc);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::before {
+            width: 70%;
+        }
+
+        /* ===== NO RESULTS ===== */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.4);
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: rgba(0, 191, 255, 0.3);
+        }
+
+        .no-results p {
+            font-size: 16px;
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            /* Prevent horizontal overflow */
+            max-width: 100vw;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 191, 255, 0.15);
+            border-radius: 50%;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(80px); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        /* Extra Small Phones (320px - 480px) */
+        @media (max-width: 480px) {
+            .header {
+                padding: 10px 12px;
+            }
+
+            .header-logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .header-name {
+                font-size: 14px;
+                /* Truncate long text on tiny screens */
+                max-width: 120px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .header-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .header-icon .badge {
+                width: 16px;
+                height: 16px;
+                font-size: 9px;
+            }
+
+            .search-section {
+                padding: 12px;
+            }
+
+            .search-input {
+                padding: 12px 14px 12px 42px;
+                font-size: 14px;
+            }
+
+            .search-input-wrapper i {
+                left: 14px;
+                font-size: 14px;
+            }
+
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 11px;
+                min-width: 60px;
+            }
+
+            .filter-label {
+                font-size: 11px;
+            }
+
+            .search-btn {
+                padding: 10px 18px;
+                font-size: 13px;
+                min-width: 100px;
+            }
+
+            .tournaments-section {
+                padding: 12px;
+            }
+
+            .section-title {
+                font-size: 15px;
+            }
+
+            .tournament-card {
+                padding: 14px;
+                margin-bottom: 12px;
+            }
+
+            .tournament-name {
+                font-size: 14px;
+                /* Handle long tournament names */
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .tournament-card-number {
+                font-size: 10px;
+            }
+
+            .tournament-mode {
+                padding: 4px 10px;
+                font-size: 10px;
+                flex-shrink: 0;
+            }
+
+            .card-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .detail-item {
+                font-size: 11px;
+                gap: 6px;
+                min-width: 45%;
+            }
+
+            .detail-item i {
+                font-size: 12px;
+                width: 14px;
+            }
+
+            .card-time {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .card-time i {
+                font-size: 13px;
+            }
+
+            .card-prizes {
+                gap: 6px;
+            }
+
+            .prize-item {
+                padding: 8px 4px;
+                min-width: 30%;
+                flex: 1 1 30%;
+            }
+
+            .prize-item .prize-rank {
+                font-size: 9px;
+            }
+
+            .prize-item .prize-amount {
+                font-size: 13px;
+            }
+
+            .join-btn {
+                padding: 11px;
+                font-size: 13px;
+                min-height: 44px;
+            }
+
+            .bottom-navbar {
+                padding: 8px 0 10px;
+            }
+
+            .nav-item {
+                padding: 4px 10px;
+                min-width: 50px;
+            }
+
+            .nav-item i {
+                font-size: 18px;
+            }
+
+            .nav-item span {
+                font-size: 10px;
+            }
+
+            .no-results i {
+                font-size: 40px;
+            }
+
+            .no-results p {
+                font-size: 14px;
+            }
+        }
+
+        /* Small Phones (481px - 640px) */
+        @media (min-width: 481px) and (max-width: 640px) {
+            .header-logo {
+                width: 36px;
+                height: 36px;
+            }
+
+            .header-name {
+                font-size: 16px;
+            }
+
+            .tournament-name {
+                font-size: 15px;
+            }
+
+            .search-input {
+                padding: 13px 16px 13px 46px;
+                font-size: 15px;
+            }
+
+            .filter-btn {
+                padding: 7px 14px;
+                font-size: 12px;
+            }
+
+            .tournament-card {
+                padding: 16px;
+            }
+
+            .detail-item {
+                font-size: 12px;
+            }
+
+            .join-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        /* Tablets Portrait (641px - 768px) */
+        @media (min-width: 641px) and (max-width: 768px) {
+            .tournaments-section {
+                padding: 18px;
+            }
+
+            .tournament-card {
+                padding: 18px;
+            }
+
+            .card-details {
+                gap: 14px;
+            }
+
+            .prize-item {
+                flex: 1 1 30%;
+            }
+        }
+
+        /* Tablets Landscape & Small Laptops (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .header {
+                padding: 14px 24px;
+            }
+
+            .header-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .header-name {
+                font-size: 20px;
+            }
+
+            .search-section {
+                padding: 18px;
+            }
+
+            .search-bar-container {
+                max-width: 700px;
+            }
+
+            .tournaments-section {
+                max-width: 700px;
+                padding: 20px;
+            }
+
+            .tournament-card {
+                padding: 20px;
+            }
+
+            .tournament-name {
+                font-size: 17px;
+            }
+
+            .card-details {
+                gap: 14px;
+            }
+
+            .detail-item {
+                font-size: 13px;
+            }
+
+            .bottom-navbar {
+                padding: 12px 0 14px;
+            }
+
+            .nav-item {
+                padding: 6px 14px;
+            }
+
+            .nav-item i {
+                font-size: 20px;
+            }
+
+            .nav-item span {
+                font-size: 11px;
+            }
+        }
+
+        /* Laptops & Desktops (1025px - 1280px) */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+            .header {
+                padding: 16px 30px;
+            }
+
+            .header-logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .header-name {
+                font-size: 22px;
+            }
+
+            .search-section {
+                padding: 22px;
+            }
+
+            .search-bar-container {
+                max-width: 800px;
+            }
+
+            .tournaments-section {
+                max-width: 800px;
+                padding: 24px;
+            }
+
+            .tournament-card {
+                padding: 22px;
+            }
+
+            .tournament-name {
+                font-size: 18px;
+            }
+
+            .card-details {
+                gap: 16px;
+            }
+
+            .detail-item {
+                font-size: 14px;
+            }
+
+            .join-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+
+        /* Large Desktops (1281px and above) */
+        @media (min-width: 1281px) {
+            .header {
+                padding: 18px 40px;
+            }
+
+            .header-logo {
+                width: 52px;
+                height: 52px;
+            }
+
+            .header-name {
+                font-size: 24px;
+            }
+
+            .search-section {
+                padding: 24px;
+            }
+
+            .search-bar-container {
+                max-width: 1000px;
+            }
+
+            .tournaments-section {
+                max-width: 1000px;
+                padding: 28px;
+            }
+
+            .tournament-card {
+                padding: 24px;
+            }
+
+            .tournament-name {
+                font-size: 20px;
+            }
+
+            .card-details {
+                gap: 18px;
+            }
+
+            .detail-item {
+                font-size: 14px;
+            }
+
+            .card-time {
+                padding: 12px 16px;
+            }
+
+            .prize-item {
+                padding: 12px 10px;
+            }
+
+            .prize-item .prize-rank {
+                font-size: 11px;
+            }
+
+            .prize-item .prize-amount {
+                font-size: 17px;
+            }
+
+            .join-btn {
+                padding: 16px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        /* Very Large Screens (4K & Ultra-wide) */
+        @media (min-width: 1920px) {
+            .header {
+                padding: 20px 50px;
+            }
+
+            .search-bar-container {
+                max-width: 1200px;
+            }
+
+            .tournaments-section {
+                max-width: 1200px;
+            }
+
+            .tournament-card {
+                padding: 28px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header,
+            .particles,
+            .search-section,
+            .join-btn {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .tournament-card {
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+        }
+
+        /* High DPI / Retina Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .header-logo {
+                image-rendering: -webkit-optimize-contrast;
+            }
+        }
+
+        /* Dark Mode Preference (if user prefers lighter) */
+        @media (prefers-color-scheme: light) {
+            /* Keeping dark theme as per design, but could add light mode here */
+        }
+
+        /* Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Landscape Orientation for Tablets & Phones */
+        @media (max-height: 768px) and (orientation: landscape) {
+            .header {
+                padding: 8px 16px;
+            }
+
+            .header-logo {
+                width: 28px;
+                height: 28px;
+            }
+
+            .header-name {
+                font-size: 13px;
+            }
+
+            .search-section {
+                padding: 10px;
+            }
+
+            .tournaments-section {
+                padding: 10px;
+            }
+
+            .tournament-card {
+                padding: 12px;
+            }
+
+            .bottom-navbar {
+                padding: 6px 0 8px;
+            }
+
+            .nav-item {
+                padding: 3px 8px;
+            }
+
+            .nav-item i {
+                font-size: 16px;
+            }
+
+            .nav-item span {
+                font-size: 9px;
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .header-icon,
+            .filter-btn,
+            .join-btn,
+            .nav-item {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .search-input {
+                min-height: 44px;
+            }
+
+            .tournament-card {
+                min-height: 200px;
+            }
+
+            /* Remove hover effects on touch devices */
+            .header-icon:hover,
+            .filter-btn:hover,
+            .nav-item:hover {
+                transform: none;
+            }
+
+            .join-btn:hover {
+                transform: none;
+                box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+            }
+        }
+
+        /* Android Chrome Specific Fixes */
+        @media screen and (-webkit-min-device-pixel-ratio: 0) {
+            .search-input {
+                -webkit-appearance: none;
+            }
+        }
+
+        /* iOS Safari Specific Fixes */
+        @supports (-webkit-touch-callout: none) {
+            .search-input {
+                font-size: 16px; /* Prevents zoom on focus */
+            }
+
+            .join-btn,
+            .filter-btn,
+            .nav-item {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        /* Foldable Devices - Cover Screen */
+        @media (max-width: 280px) {
+            .header-name {
+                display: none;
+            }
+
+            .header-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-item span {
+                display: none;
+            }
+
+            .nav-item {
+                padding: 8px;
+            }
+        }
+
+        /* Ultra-wide monitors */
+        @media (min-width: 2560px) {
+            .header-bar-container,
+            .tournaments-section {
+                max-width: 1400px;
+            }
+
+            .tournament-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Apex Esport Logo" class="header-logo">
+            <span class="header-name">Apex Esport</span>
+        </div>
+        <div class="header-right">
+            <a href="profile.html" class="header-icon" title="Profile">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="notification.html" class="header-icon" title="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== SEARCH SECTION ===== -->
+    <div class="search-section">
+        <div class="search-bar-container">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search tournament by name or card number...">
+            </div>
+            <div class="search-filters">
+                <span class="filter-label">Mode:</span>
+                <button class="filter-btn active" data-mode="all">All</button>
+                <button class="filter-btn" data-mode="solo">Solo</button>
+                <button class="filter-btn" data-mode="duo">Duo</button>
+                <button class="filter-btn" data-mode="squad">Squad</button>
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>&nbsp; Search
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AD BANNER ===== -->
+     <div class="ad-banner">
+         <div class="ad-banner-content">
+             <div class="ad-banner-icon"><i class="fas fa-trophy"></i></div>
+             <div class="ad-banner-text">
+                 <span class="ad-banner-title">The free tournament is about to begin — get ready to compete!</span>
+             </div>
+         </div>
+     </div>
+
+    <!-- ===== TOURNAMENTS SECTION ===== -->
+    <div class="tournaments-section">
+        <div class="section-title">
+            <i class="fas fa-trophy"></i> Available Tournaments
+        </div>
+        <div id="tournamentList">
+            <!-- Tournament cards will be rendered by JavaScript -->
+        </div>
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <p>No tournaments found matching your search.</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const count = 30;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.width = Math.random() * 4 + 1 + 'px';
+                p.style.height = p.style.width;
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDuration = Math.random() * 12 + 10 + 's';
+                p.style.animationDelay = Math.random() * 8 + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // ===== TOURNAMENT DATA =====
+        const tournaments = [
+            {
+                name: "PUBG Mobile Winter Cup",
+                cardNumber: "T-2024-001",
+                map: "Erangel",
+                mode: "squad",
+                totalPlayers: 100,
+                entryFee: "Free",
+                startTime: "2024-12-20 08:00 PM",
+                prizes: { first: "Rs. 50,000", second: "Rs. 25,000", third: "Rs. 10,000" }
+            },
+            {
+                name: "Solo Ranked Showdown",
+                cardNumber: "T-2024-002",
+                map: "Sanhok",
+                mode: "solo",
+                totalPlayers: 50,
+                entryFee: "Rs. 99",
+                startTime: "2024-12-21 07:00 PM",
+                prizes: { first: "Rs. 20,000", second: "Rs. 10,000", third: "Rs. 5,000" }
+            },
+            {
+                name: "Duo Clash Championship",
+                cardNumber: "T-2024-003",
+                map: "Miramar",
+                mode: "duo",
+                totalPlayers: 64,
+                entryFee: "Rs. 149",
+                startTime: "2024-12-22 09:00 PM",
+                prizes: { first: "Rs. 30,000", second: "Rs. 15,000", third: "Rs. 7,000" }
+            },
+            {
+                name: "Squad Royale Battle",
+                cardNumber: "T-2024-004",
+                map: "Vikendi",
+                mode: "squad",
+                totalPlayers: 120,
+                entryFee: "Rs. 199",
+                startTime: "2024-12-23 10:00 PM",
+                prizes: { first: "Rs. 75,000", second: "Rs. 40,000", third: "Rs. 20,000" }
+            },
+            {
+                name: "Solo Elimination Pro",
+                cardNumber: "T-2024-005",
+                map: "Karakin",
+                mode: "solo",
+                totalPlayers: 32,
+                entryFee: "Rs. 49",
+                startTime: "2024-12-24 06:00 PM",
+                prizes: { first: "Rs. 15,000", second: "Rs. 7,000", third: "Rs. 3,000" }
+            },
+            {
+                name: "Duo Mayhem",
+                cardNumber: "T-2024-006",
+                map: "Taego",
+                mode: "duo",
+                totalPlayers: 40,
+                entryFee: "Rs. 129",
+                startTime: "2024-12-25 08:30 PM",
+                prizes: { first: "Rs. 22,000", second: "Rs. 11,000", third: "Rs. 5,000" }
+            }
+        ];
+
+        // ===== RENDER TOURNAMENT CARDS =====
+        function renderTournaments(list) {
+            const container = document.getElementById('tournamentList');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                document.getElementById('noResults').style.display = 'block';
+                return;
+            }
+            document.getElementById('noResults').style.display = 'none';
+
+            list.forEach((t, index) => {
+                const modeClass = `mode-${t.mode}`;
+                const modeLabel = t.mode.charAt(0).toUpperCase() + t.mode.slice(1);
+
+                const card = document.createElement('div');
+                card.classList.add('tournament-card');
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <div class="tournament-name">${t.name}</div>
+                            <div class="tournament-card-number">Card #${t.cardNumber}</div>
+                        </div>
+                        <span class="tournament-mode ${modeClass}">${modeLabel}</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Map: <span>${t.map}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-users"></i>
+                            Players: <span>${t.totalPlayers}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-ticket"></i>
+                            Fee: <span>${t.entryFee}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-trophy"></i>
+                            Prizes: <span>3 Ranks</span>
+                        </div>
+                    </div>
+                    <div class="card-time">
+                        <i class="fas fa-clock"></i>
+                        Match starts at: <strong>${t.startTime}</strong>
+                    </div>
+                    <div class="card-prizes">
+                        <div class="prize-item prize-1st">
+                            <div class="prize-rank">1st Place</div>
+                            <div class="prize-amount">${t.prizes.first}</div>
+                        </div>
+                        <div class="prize-item prize-2nd">
+                            <div class="prize-rank">2nd Place</div>
+                            <div class="prize-amount">${t.prizes.second}</div>
+                        </div>
+                        <div class="prize-item prize-3rd">
+                            <div class="prize-rank">3rd Place</div>
+                            <div class="prize-amount">${t.prizes.third}</div>
+                        </div>
+                    </div>
+                    <button class="join-btn" onclick="joinTournament('${t.cardNumber}')">
+                        <i class="fas fa-sign-in-alt"></i>&nbsp; Join Tournament
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ===== JOIN TOURNAMENT =====
+        function joinTournament(cardNumber) {
+            window.location.href = `tournament.html?card=${cardNumber}`;
+        }
+
+        // ===== SEARCH & FILTER =====
+        let currentMode = 'all';
+
+        function filterTournaments() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = tournaments;
+
+            if (currentMode !== 'all') {
+                filtered = filtered.filter(t => t.mode === currentMode);
+            }
+
+            if (query) {
+                filtered = filtered.filter(t =>
+                    t.name.toLowerCase().includes(query) ||
+                    t.cardNumber.toLowerCase().includes(query)
+                );
+            }
+
+            renderTournaments(filtered);
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', filterTournaments);
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') filterTournaments();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentMode = this.dataset.mode;
+                filterTournaments();
+            });
+        });
+
+        // Initial render
+        renderTournaments(tournaments);
+    </script>
+
+    <!-- ===== BOTTOM NAVBAR ===== -->
+    <div class="bottom-navbar">
+        <a href="home.html" class="nav-item active" id="navHome">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="chat.html" class="nav-item" id="navChat">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+        </a>
+        <a href="history.html" class="nav-item" id="navHistory">
+            <i class="fas fa-clock-rotate-left"></i>
+            <span>History</span>
+        </a>
+    </div>
+</body>
+</html>

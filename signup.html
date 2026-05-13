@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Apex Esport - Sign Up</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --card-max-width: 480px;
+            --card-min-width: 300px;
+            --card-padding: clamp(20px, 5vw, 40px);
+            --title-size: clamp(20px, 4vw, 28px);
+            --subtitle-size: clamp(12px, 2.5vw, 16px);
+            --input-size: clamp(14px, 2.5vw, 16px);
+            --btn-size: clamp(14px, 2.5vw, 18px);
+            --logo-size: clamp(60px, 15vw, 100px);
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            padding: clamp(10px, 3vw, 20px) clamp(10px, 4vw, 20px);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 191, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Login Card Container */
+        .login-container {
+            z-index: 10;
+            width: 100%;
+            max-width: var(--card-max-width);
+            min-width: var(--card-min-width);
+            margin: auto;
+            padding: clamp(10px, 2vw, 20px) 0;
+        }
+
+        .login-card {
+            background: rgba(15, 15, 25, 0.9);
+            border-radius: clamp(12px, 3vw, 20px);
+            padding: var(--card-padding);
+            width: 100%;
+            min-height: clamp(450px, 70vh, 580px);
+            box-shadow:
+                0 clamp(10px, 3vw, 25px) clamp(20px, 5vw, 50px) -clamp(5px, 1vw, 12px) rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(0, 191, 255, 0.2),
+                inset 0 0 clamp(15px, 3vw, 30px) rgba(0, 191, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00bfff, transparent);
+            animation: scanline 3s infinite;
+        }
+
+        @keyframes scanline {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        /* Logo */
+        .logo {
+            text-align: center;
+            margin-bottom: clamp(12px, 3vw, 20px);
+        }
+
+        .logo-img {
+            width: var(--logo-size);
+            height: var(--logo-size);
+            margin: 0 auto clamp(10px, 2vw, 15px);
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 clamp(8px, 2vw, 15px) rgba(0, 191, 255, 0.5));
+        }
+
+        /* Title */
+        .title {
+            text-align: center;
+            color: #ffffff;
+            font-size: var(--title-size);
+            margin-bottom: 5px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: var(--subtitle-size);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            line-height: 1.4;
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: clamp(10px, 2.5vw, 15px);
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            color: #00bfff;
+            font-size: clamp(12px, 2.5vw, 14px);
+            margin-bottom: clamp(5px, 1.5vw, 8px);
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: clamp(10px, 2.5vw, 12px) clamp(14px, 3vw, 20px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: clamp(8px, 2vw, 10px);
+            color: #ffffff;
+            font-size: var(--input-size);
+            transition: all 0.3s ease;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 clamp(8px, 2vw, 15px) rgba(0, 191, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* iOS specific styling for inputs */
+        @supports (-webkit-touch-callout: none) {
+            .input-wrapper input {
+                font-size: clamp(16px, 3vw, 18px);
+            }
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: clamp(10px, 2.5vw, 15px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #00bfff;
+            cursor: pointer;
+            font-size: clamp(14px, 3vw, 18px);
+            transition: color 0.3s ease;
+            padding: clamp(4px, 1vw, 8px);
+            z-index: 2;
+        }
+
+        .toggle-password:hover {
+            color: #ffffff;
+        }
+
+        .password-requirements {
+            color: #888;
+            font-size: clamp(10px, 2vw, 12px);
+            margin-top: clamp(3px, 1vw, 5px);
+            margin-left: 5px;
+            line-height: 1.4;
+        }
+
+        .password-requirements.valid {
+            color: #00ff00;
+        }
+
+        /* Continue Button */
+        .continue-btn {
+            width: 100%;
+            padding: clamp(12px, 3vw, 15px);
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            border: none;
+            border-radius: clamp(8px, 2vw, 10px);
+            color: #ffffff;
+            font-size: var(--btn-size);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: clamp(8px, 2vw, 10px);
+            letter-spacing: 0.5px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 clamp(5px, 1.5vw, 10px) clamp(15px, 4vw, 30px) rgba(0, 191, 255, 0.4);
+        }
+
+        .continue-btn:active {
+            transform: translateY(0);
+        }
+
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .continue-btn:hover::before {
+            left: 100%;
+        }
+
+        .continue-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Back to Login */
+        .back-link {
+            text-align: center;
+            margin-top: clamp(15px, 4vw, 20px);
+        }
+
+        .back-link a {
+            color: #00bfff;
+            text-decoration: none;
+            font-size: clamp(12px, 2.5vw, 14px);
+            transition: all 0.3s ease;
+            padding: clamp(4px, 1vw, 8px);
+        }
+
+        .back-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 clamp(5px, 1.5vw, 10px) rgba(0, 191, 255, 0.5);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: clamp(10px, 3vw, 20px);
+            right: clamp(10px, 3vw, 20px);
+            left: clamp(10px, 3vw, 20px);
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            color: white;
+            padding: clamp(10px, 3vw, 15px) clamp(15px, 4vw, 25px);
+            border-radius: clamp(8px, 2vw, 10px);
+            box-shadow: 0 clamp(5px, 2vw, 10px) clamp(15px, 4vw, 30px) rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.5vw, 10px);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease-out;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.hide {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease-in;
+        }
+
+        /* ============================================
+           RESPONSIVE BREAKPOINTS - ALL DEVICES
+           ============================================ */
+
+        /* Extra small phones (iPhone SE Mini, small Androids) - up to 360px */
+        @media (max-width: 360px) {
+            body {
+                padding: 8px;
+                align-items: flex-start;
+                padding-top: clamp(10px, 3vh, 20px);
+            }
+
+            .login-card {
+                min-height: auto;
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .logo-img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .input-wrapper input {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .continue-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .notification {
+                left: 8px;
+                right: 8px;
+                top: 8px;
+            }
+        }
+
+        /* Small phones (most iPhones, small Androids) - 361px to 480px */
+        @media (min-width: 361px) and (max-width: 480px) {
+            body {
+                align-items: flex-start;
+                padding-top: clamp(15px, 4vh, 25px);
+            }
+
+            .login-card {
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .logo-img {
+                width: 75px;
+                height: 75px;
+            }
+
+            .notification {
+                left: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Large phones / Small tablets (iPhone Plus, Android large) - 481px to 600px */
+        @media (min-width: 481px) and (max-width: 600px) {
+            .login-card {
+                padding: 25px;
+            }
+
+            .logo-img {
+                width: 85px;
+                height: 85px;
+            }
+        }
+
+        /* Tablets (iPad Mini, Android tablets) - 601px to 768px */
+        @media (min-width: 601px) and (max-width: 768px) {
+            body {
+                padding: 30px clamp(20px, 5vw, 40px);
+            }
+
+            .login-card {
+                padding: 30px;
+            }
+
+            .logo-img {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        /* Landscape phones / Small tablets landscape - 769px to 900px */
+        @media (min-width: 769px) and (max-width: 900px) and (orientation: landscape) {
+            body {
+                padding: 15px;
+                align-items: center;
+            }
+
+            .login-container {
+                max-width: 420px;
+            }
+
+            .login-card {
+                min-height: auto;
+                padding: 25px;
+            }
+
+            .logo-img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+        }
+
+        /* Laptops / MacBooks - 901px to 1200px */
+        @media (min-width: 901px) and (max-width: 1200px) {
+            .login-container {
+                max-width: 440px;
+            }
+
+            .login-card {
+                padding: 30px;
+            }
+        }
+
+        /* Large Laptops / MacBooks Pro 14" / Desktops - 1201px to 1440px */
+        @media (min-width: 1201px) and (max-width: 1440px) {
+            .login-container {
+                max-width: 460px;
+            }
+
+            .login-card {
+                padding: 35px;
+            }
+        }
+
+        /* Large Desktops / iMac / MacBooks 16"+ - 1441px and above */
+        @media (min-width: 1441px) {
+            .login-container {
+                max-width: 480px;
+            }
+
+            .login-card {
+                padding: 40px;
+            }
+        }
+
+        /* Very large screens - 1920px+ */
+        @media (min-width: 1920px) {
+            .login-container {
+                max-width: 520px;
+            }
+
+            .login-card {
+                padding: 45px;
+                border-radius: 24px;
+            }
+
+            .title {
+                font-size: 30px;
+            }
+
+            .input-wrapper input {
+                font-size: 18px;
+                padding: 14px 22px;
+            }
+
+            .continue-btn {
+                font-size: 20px;
+                padding: 16px;
+            }
+        }
+
+        /* ============================================
+           ORIENTATION & HEIGHT HANDLING
+           ============================================ */
+
+        /* Landscape orientation on phones */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                align-items: center;
+                padding: 10px;
+                min-height: 100vh;
+                min-height: 100dvh;
+            }
+
+            .login-container {
+                margin: 0;
+            }
+
+            .login-card {
+                min-height: auto;
+                padding: clamp(12px, 3vw, 20px);
+            }
+
+            .logo {
+                margin-bottom: 8px;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .title {
+                font-size: 16px;
+                margin-bottom: 2px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+                margin-bottom: 12px;
+            }
+
+            .input-group {
+                margin-bottom: 6px;
+            }
+
+            .input-group label {
+                font-size: 11px;
+                margin-bottom: 3px;
+            }
+
+            .input-wrapper input {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .continue-btn {
+                padding: 10px;
+                font-size: 14px;
+                margin-top: 6px;
+            }
+
+            .back-link {
+                margin-top: 8px;
+            }
+
+            .password-requirements {
+                font-size: 10px;
+            }
+        }
+
+        /* Medium height phones (landscape) */
+        @media (max-height: 600px) and (orientation: landscape) and (min-width: 601px) {
+            .login-card {
+                min-height: auto;
+                padding: 20px;
+            }
+        }
+
+        /* Tall phones (notch devices like iPhone 14/15 Pro) */
+        @media (min-height: 800px) and (max-width: 430px) {
+            body {
+                padding-top: clamp(20px, 5vh, 40px);
+            }
+        }
+
+        /* ============================================
+           TOUCH DEVICE OPTIMIZATIONS
+           ============================================ */
+
+        @media (hover: none) and (pointer: coarse) {
+            .input-wrapper input {
+                font-size: clamp(16px, 3vw, 18px);
+                min-height: 44px;
+            }
+
+            .continue-btn {
+                min-height: 44px;
+            }
+
+            .toggle-password {
+                min-width: 36px;
+                min-height: 36px;
+            }
+        }
+
+        /* ============================================
+           HIGH RESOLUTION / RETINA DISPLAYS
+           ============================================ */
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .login-card {
+                border: 0.5px solid rgba(0, 191, 255, 0.15);
+            }
+        }
+
+        /* ============================================
+           PRINT STYLES
+           ============================================ */
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .login-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+                background: white !important;
+            }
+
+            .particles {
+                display: none !important;
+            }
+        }
+
+        /* ============================================
+           REDUCED MOTION (Accessibility)
+           ============================================ */
+
+        @media (prefers-reduced-motion: reduce) {
+            .particle {
+                animation: none !important;
+            }
+
+            .login-card::before {
+                animation: none !important;
+            }
+
+            .continue-btn::before {
+                display: none;
+            }
+
+            .input-wrapper input:focus {
+                transform: none;
+            }
+
+            .continue-btn:hover {
+                transform: none;
+            }
+        }
+
+        /* ============================================
+           FORCED COLORS (Windows High Contrast)
+           ============================================ */
+
+        @media (forced-colors: active) {
+            .input-wrapper input {
+                border: 2px solid ButtonText;
+            }
+
+            .continue-btn {
+                border: 2px solid ButtonText;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="logo.png" alt="Apex Esport Logo" class="logo-img">
+            </div>
+
+            <!-- Title -->
+            <h1 class="title">Create Account</h1>
+            <p class="subtitle">Sign up to get started</p>
+
+            <!-- Sign Up Form -->
+            <form id="signupForm" autocomplete="on">
+                <!-- Full Name -->
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="fullname" placeholder="Enter your full name" required autocomplete="name" inputmode="text">
+                    </div>
+                </div>
+
+                <!-- Username -->
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="Enter your username" required autocomplete="username" inputmode="text">
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" placeholder="Enter your email" required autocomplete="email" inputmode="email">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password" required minlength="8" autocomplete="new-password">
+                        <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <p class="password-requirements" id="passwordReq">
+                        <i class="fas fa-info-circle"></i> Password must be 8+ characters with 1 special character
+                    </p>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required autocomplete="new-password">
+                        <button type="button" class="toggle-password" id="toggleConfirmPassword" aria-label="Toggle password visibility">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Continue Button -->
+                <button type="submit" class="continue-btn" id="continueBtn" disabled aria-label="Create account">Continue</button>
+
+                <!-- Back to Login -->
+                <div class="back-link">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles (reduced on mobile for performance)
+        function createParticles() {
+            const isMobile = window.innerWidth <= 768;
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = isMobile ? 12 : 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = Math.random() * 4 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Toggle Password Visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const continueBtn = document.getElementById('continueBtn');
+        const passwordReq = document.getElementById('passwordReq');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+
+        toggleConfirmPassword.addEventListener('click', () => {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            toggleConfirmPassword.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+
+        // Password validation
+        function validatePassword(password) {
+            const hasMinLength = password.length >= 8;
+            const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            return hasMinLength && hasSpecialChar;
+        }
+
+        // Check all fields and enable/disable button
+        function checkFormValidity() {
+            const fullname = document.getElementById('fullname').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            const passwordsMatch = password === confirmPassword && password.length > 0;
+            const passwordValid = validatePassword(password);
+
+            if (passwordValid) {
+                passwordReq.classList.add('valid');
+            } else {
+                passwordReq.classList.remove('valid');
+            }
+
+            continueBtn.disabled = !(fullname && username && email && password && passwordsMatch && passwordValid);
+        }
+
+        // Add event listeners to all inputs
+        document.getElementById('fullname').addEventListener('input', checkFormValidity);
+        document.getElementById('username').addEventListener('input', checkFormValidity);
+        document.getElementById('email').addEventListener('input', checkFormValidity);
+        passwordInput.addEventListener('input', checkFormValidity);
+        confirmPasswordInput.addEventListener('input', checkFormValidity);
+
+        // Sign Up Form Submission
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Save user data to localStorage
+            const userData = {
+                fullName: document.getElementById('fullname').value.trim(),
+                userName: document.getElementById('username').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value
+            };
+            localStorage.setItem('userProfile', JSON.stringify(userData));
+
+            // Show notification
+            const notification = document.createElement('div');
+            notification.classList.add('notification');
+            notification.innerHTML = '<i class="fas fa-check-circle"></i> Account created successfully!';
+            document.body.appendChild(notification);
+
+            // Trigger animation after a brief delay
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 50);
+
+            // Redirect after notification
+            setTimeout(() => {
+                notification.classList.remove('show');
+                notification.classList.add('hide');
+                setTimeout(() => {
+                    window.location.href = 'verify.html';
+                }, 500);
+            }, 1500);
+        });
+
+        // Handle viewport resize for dynamic mobile bars
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            document.body.style.minHeight = '100dvh';
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                document.body.style.minHeight = '100dvh';
+            }, 250);
+        });
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>

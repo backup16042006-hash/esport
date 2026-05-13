@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Apex Esport - Chat with Admin</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{overflow-x:hidden;width:100%}
+        body{min-height:100vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;overflow-x:hidden;padding-bottom:140px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));width:100%;max-width:100vw}
+        .chat-header{position:sticky;top:0;z-index:100;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,191,255,0.2);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .chat-header-left{display:flex;align-items:center;gap:12px;cursor:pointer}
+        .chat-back-btn{width:38px;height:38px;border-radius:50%;background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);display:flex;align-items:center;justify-content:center;color:#00bfff;font-size:18px;transition:all .3s ease;text-decoration:none}
+        .chat-back-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff}
+        .chat-header-info{display:flex;align-items:center;gap:12px}
+        .admin-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00bfff,#0066cc);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 0 15px rgba(0,191,255,0.4);position:relative}
+        .admin-avatar .online-dot{position:absolute;bottom:1px;right:1px;width:12px;height:12px;background:#00ff88;border-radius:50%;border:2px solid rgba(15,15,25,0.9)}
+        .admin-name{font-size:16px;font-weight:700;color:#fff}
+        .admin-status{font-size:12px;color:#00ff88;display:flex;align-items:center;gap:5px}
+        .admin-status .typing-dot{display:none;color:#00bfff;font-size:12px}
+        .admin-status.typing .typing-dot{display:inline}
+        .admin-status.typing .status-text{display:none}
+        .header-action-btn{width:40px;height:40px;border-radius:50%;background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);display:flex;align-items:center;justify-content:center;color:#00bfff;font-size:16px;cursor:pointer;transition:all .3s ease}
+        .header-action-btn:hover{background:rgba(0,191,255,0.25);border-color:#00bfff;transform:scale(1.1)}
+        .selection-header{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:101;background:rgba(255,50,50,0.15);backdrop-filter:blur(20px);border:1px solid rgba(255,50,50,0.3);border-radius:0 0 16px 16px;padding:10px 24px;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 20px rgba(255,50,50,0.2)}
+        .selection-header.active{display:flex}
+        .selection-count span{font-size:16px;font-weight:600;color:#ff6b6b}
+        .cancel-selection{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer;transition:all .3s ease}
+        .cancel-selection:hover{background:rgba(255,255,255,0.15)}
+        .sel-action-btn{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-size:13px;cursor:pointer;transition:all .3s ease;font-family:inherit}
+        .sel-action-btn.delete-all{border-color:rgba(255,50,50,0.5);color:#ff6b6b;background:rgba(255,50,50,0.1)}
+        .sel-action-btn:hover{background:rgba(255,255,255,0.15)}
+        .sel-action-btn.delete-all:hover{background:rgba(255,50,50,0.25)}
+        .chat-container{flex:1;overflow-y:auto;padding:20px 16px;padding-bottom:90px;display:flex;flex-direction:column;gap:4px;min-height:calc(100vh - 140px);max-height:calc(100vh - 140px)}
+        .chat-container::-webkit-scrollbar{width:4px}
+        .chat-container::-webkit-scrollbar-track{background:transparent}
+        .chat-container::-webkit-scrollbar-thumb{background:rgba(0,191,255,0.3);border-radius:4px}
+        .date-divider{text-align:center;margin:16px 0}
+        .date-divider span{background:rgba(15,15,25,0.8);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:12px;color:rgba(255,255,255,0.4);border:1px solid rgba(0,191,255,0.15)}
+        .message-wrapper{display:flex;margin-bottom:4px;position:relative;animation:msgSlideIn .3s ease}
+        @keyframes msgSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .message-wrapper.sent{justify-content:flex-end}
+        .message-wrapper.received{justify-content:flex-start}
+        .message-bubble{max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-wrap:break-word;overflow-wrap:break-word;position:relative;cursor:pointer;transition:all .2s ease;user-select:text;-webkit-user-select:text}
+        .message-wrapper.sent .message-bubble{background:linear-gradient(135deg,#00bfff,#0055aa);color:#fff;border-bottom-right-radius:4px}
+        .message-wrapper.received .message-bubble{background:rgba(255,255,255,0.08);color:#e0e0e0;border-bottom-left-radius:4px;border:1px solid rgba(0,191,255,0.15)}
+        .message-bubble:hover{filter:brightness(1.1)}
+        .message-wrapper.selected .message-bubble{outline:2px solid #00bfff;outline-offset:2px}
+        .message-wrapper.deleted .message-bubble{opacity:0.4;font-style:italic;pointer-events:none}
+        .message-meta{display:flex;align-items:center;gap:4px;margin-top:3px;padding:0 4px}
+        .message-wrapper.sent .message-meta{justify-content:flex-end}
+        .message-wrapper.received .message-meta{justify-content:flex-start}
+        .message-time{font-size:10px;color:rgba(255,255,255,0.35)}
+        .message-status{font-size:12px;margin-left:2px}
+        .message-status.sent-status{color:rgba(255,255,255,0.35)}
+        .message-status.delivered{color:rgba(255,255,255,0.5)}
+        .message-status.seen{color:#00bfff}
+        .media-message{border-radius:12px;overflow:hidden;margin:4px 0;cursor:pointer;position:relative;display:block;max-width:280px;pointer-events:auto}
+        .media-message img{width:100%;display:block;border-radius:12px}
+        .media-message video{width:100%;display:block;border-radius:12px;max-height:250px}
+        .media-overlay{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);opacity:0;transition:opacity .3s ease;border-radius:12px}
+        .media-message:hover .media-overlay{opacity:1}
+        .media-overlay i{font-size:36px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+        .typing-indicator{display:none;align-items:center;gap:8px;padding:10px 16px;margin:4px 0}
+        .typing-indicator.active{display:flex}
+        .typing-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00bfff,#0066cc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+        .typing-bubble{background:rgba(255,255,255,0.08);border:1px solid rgba(0,191,255,0.15);border-radius:16px;border-bottom-left-radius:4px;padding:10px 16px;display:flex;gap:5px;align-items:center}
+        .typing-bubble span{width:8px;height:8px;background:rgba(255,255,255,0.4);border-radius:50%;animation:typingBounce 1.4s infinite ease-in-out}
+        .typing-bubble span:nth-child(1){animation-delay:0s}.typing-bubble span:nth-child(2){animation-delay:.2s}.typing-bubble span:nth-child(3){animation-delay:.4s}
+        @keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-8px);opacity:1}}
+        .chat-input-area{position:fixed;bottom:60px;left:0;right:0;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-top:1px solid rgba(0,191,255,0.2);padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:10px;z-index:999}
+        .input-actions{display:flex;gap:4px;align-items:center}
+        .input-action-btn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(0,191,255,0.2);display:flex;align-items:center;justify-content:center;color:#00bfff;font-size:18px;cursor:pointer;transition:all .3s ease;flex-shrink:0}
+        .input-action-btn:hover{background:rgba(0,191,255,0.15);border-color:#00bfff;transform:scale(1.1)}
+        .input-action-btn.active-media{background:rgba(0,191,255,0.2);border-color:#00bfff}
+        .media-preview-container{display:none;position:relative;margin-bottom:8px}
+        .media-preview-container.active{display:block}
+        .media-preview{max-width:200px;max-height:150px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,191,255,0.3)}
+        .media-preview-video{max-width:200px;max-height:150px;border-radius:10px;border:1px solid rgba(0,191,255,0.3)}
+        .remove-media-btn{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:rgba(255,50,50,0.9);border:2px solid rgba(15,15,25,0.9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;cursor:pointer;transition:all .3s ease;z-index:5}
+        .remove-media-btn:hover{background:rgba(255,0,0,0.9);transform:scale(1.1)}
+        .input-wrapper{flex:1;position:relative}
+        .chat-input{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(0,191,255,0.3);border-radius:24px;color:#fff;font-size:14px;transition:all .3s ease;outline:none;resize:none;font-family:inherit;line-height:1.4;max-height:120px;overflow-y:auto}
+        .chat-input::placeholder{color:rgba(255,255,255,0.3)}
+        .chat-input:focus{border-color:#00bfff;box-shadow:0 0 15px rgba(0,191,255,0.2)}
+        .send-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#00bfff,#0066cc);border:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer;transition:all .3s ease;flex-shrink:0}
+        .send-btn:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(0,191,255,0.5)}
+        .send-btn:active{transform:scale(0.95)}
+        .send-btn:disabled{background:#555;cursor:not-allowed;transform:none;box-shadow:none}
+        .hidden-input{display:none}
+        .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center}
+        .modal-overlay.active{display:flex}
+        .modal-box{background:rgba(15,15,25,0.95);border:1px solid rgba(0,191,255,0.3);border-radius:16px;padding:24px;max-width:360px;width:90%;box-shadow:0 25px 50px rgba(0,0,0,0.5);animation:modalSlideIn .3s ease}
+        @keyframes modalSlideIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .modal-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+        .modal-title i{color:#ff6b6b}
+        .modal-message{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:20px;line-height:1.5}
+        .modal-buttons{display:flex;gap:10px;justify-content:flex-end}
+        .modal-btn{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s ease;font-family:inherit;border:none}
+        .modal-btn.cancel{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.15)}
+        .modal-btn.cancel:hover{background:rgba(255,255,255,0.15)}
+        .modal-btn.confirm-delete{background:linear-gradient(135deg,#ff4444,#cc0000);color:#fff}
+        .modal-btn.confirm-delete:hover{box-shadow:0 4px 15px rgba(255,68,68,0.4);transform:translateY(-1px)}
+        .toast{position:fixed;top:20px;right:-320px;background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff;padding:14px 24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:2000;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;transition:right .5s ease}
+        .toast.show{right:20px}
+        .toast.hide{right:-320px}
+        .particles{position:fixed;width:100%;height:100%;z-index:0;top:0;left:0;pointer-events:none;max-width:100vw;overflow:hidden}
+        .particle{position:absolute;background:rgba(0,191,255,0.15);border-radius:50%;animation:floatUp 15s infinite linear}
+        @keyframes floatUp{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) translateX(80px);opacity:0}}
+        @media(max-width:480px){.chat-header{padding:10px 12px}.admin-avatar{width:38px;height:38px;font-size:15px}.admin-name{font-size:14px}.admin-status{font-size:11px}.chat-container{padding:12px 10px}.message-bubble{max-width:85%;font-size:13px;padding:8px 12px}.chat-input-area{padding:10px 12px;gap:8px}.input-action-btn{width:36px;height:36px;font-size:16px}.chat-input{padding:10px 14px;font-size:14px}.send-btn{width:38px;height:38px;font-size:14px}.media-message{max-width:220px}.media-preview,.media-preview-video{max-width:150px;max-height:110px}}
+        @media(min-width:481px) and (max-width:768px){.message-bubble{max-width:70%}}
+        @media(min-width:769px){.chat-container,.chat-input-area,.chat-header{max-width:800px;margin:0 auto}.chat-container{padding:24px 20px}.chat-input-area{padding:14px 20px}.chat-header{padding:14px 20px}}
+        @media(min-width:1025px){.chat-container,.chat-input-area,.chat-header{max-width:860px}}
+        @media(hover:none) and (pointer:coarse){.message-bubble{padding:12px 16px}.input-action-btn,.send-btn{min-height:44px;min-width:44px}.chat-input{min-height:44px}}
+        /* Long press menu for mobile */
+        .long-press-menu{position:fixed;background:rgba(15,15,25,0.95);border:1px solid rgba(0,191,255,0.3);border-radius:10px;padding:4px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3);display:none;min-width:150px}
+        .long-press-menu.active{display:block}
+        .long-press-item{padding:10px 16px;cursor:pointer;color:#fff;font-size:13px;border-radius:6px;display:flex;align-items:center;gap:10px}
+        .long-press-item:hover{background:rgba(0,191,255,0.1)}
+        .long-press-item.delete{color:#ff6b6b}
+        .long-press-item.delete:hover{background:rgba(255,50,50,0.1)}
+        .long-press-divider{height:1px;background:rgba(0,191,255,0.2);margin:4px 0}
+        /* Fullscreen media viewer */
+        .fullscreen-viewer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.95);z-index:2000;align-items:center;justify-content:center;flex-direction:column}
+        .fullscreen-viewer.active{display:flex}
+        .fullscreen-content{max-width:95vw;max-height:95vh;position:relative}
+        .fullscreen-content img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:10px}
+        .fullscreen-content video{max-width:100%;max-height:90vh;border-radius:10px}
+        .fullscreen-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;cursor:pointer;transition:all .3s ease}
+        .fullscreen-close:hover{background:rgba(255,255,255,0.2);transform:scale(1.1)}
+        .fullscreen-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:20px}
+        .fullscreen-nav-btn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;cursor:pointer;transition:all .3s ease}
+        .fullscreen-nav-btn:hover{background:rgba(255,255,255,0.2)}
+        .fullscreen-counter{color:#fff;font-size:14px;opacity:0.7}
+         /* ===== BOTTOM NAVBAR ===== */
+         .bottom-navbar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,15,25,0.98);backdrop-filter:blur(20px);border-top:1px solid rgba(0,191,255,0.2);display:flex;justify-content:space-around;align-items:center;padding:10px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.3)}
+         .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:rgba(255,255,255,0.4);font-size:11px;font-weight:500;padding:6px 16px;border-radius:12px;transition:all .3s ease;position:relative}
+         .nav-item i{font-size:22px;transition:all .3s ease}
+         .nav-item:hover{color:#00bfff}
+         .nav-item:hover i{transform:translateY(-3px)}
+         .nav-item.active{color:#00bfff}
+         .nav-item.active i{animation:navBounce .6s ease}
+         @keyframes navBounce{0%{transform:scale(1) translateY(0)}30%{transform:scale(1.2) translateY(-5px)}60%{transform:scale(.95) translateY(2px)}100%{transform:scale(1) translateY(0)}}
+         .nav-item.active::after{content:'';position:absolute;bottom:-8px;width:20px;height:3px;background:linear-gradient(90deg,#00bfff,#0066cc);border-radius:3px;animation:indicatorPulse 1.5s ease-in-out infinite}
+         @keyframes indicatorPulse{0%,100%{opacity:1;box-shadow:0 0 5px rgba(0,191,255,.5)}50%{opacity:.6;box-shadow:0 0 15px rgba(0,191,255,.8)}}
+         .nav-item::before{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:0;height:2px;background:linear-gradient(90deg,#00bfff,#0066cc);border-radius:2px;transition:width .3s ease}
+         .nav-item:hover::before{width:70%}
+         </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="chat-header">
+        <div class="chat-header-left" onclick="window.location.href='home.html'">
+            <div class="chat-back-btn"><i class="fas fa-arrow-left"></i></div>
+            <div class="chat-header-info">
+                <div class="admin-avatar">A<div class="online-dot"></div></div>
+                <div>
+                    <div class="admin-name">Admin</div>
+                    <div class="admin-status" id="adminStatus">
+                        <span class="status-text">Online</span>
+                        <span class="typing-dot"><i class="fas fa-pencil-alt"></i> typing...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-action-btn" title="More options"><i class="fas fa-ellipsis-v"></i></div>
+    </div>
+    <div class="selection-header" id="selectionHeader">
+        <div class="selection-count"><span id="selectedCount">0</span> selected</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sel-action-btn delete-all" id="deleteForEveryoneBtn" title="Delete for Everyone"><i class="fas fa-trash-alt"></i></button>
+            <div class="cancel-selection" id="cancelSelectionBtn"><i class="fas fa-times"></i></div>
+        </div>
+    </div>
+    <div class="chat-container" id="chatContainer">
+        <div class="date-divider"><span>Today</span></div>
+        <div class="message-wrapper received" data-msg-id="1">
+            <div class="message-bubble">
+                <div>Hello! 👋 Welcome to Apex Esport. How can I help you today?</div>
+                <div class="message-meta"><span class="message-time">10:30 AM</span></div>
+            </div>
+        </div>
+        <div class="message-wrapper sent" data-msg-id="2">
+            <div class="message-bubble">
+                <div>Hi! I have a question about the upcoming tournament registration.</div>
+                <div class="message-meta">
+                    <span class="message-time">10:32 AM</span>
+                    <span class="message-status sent-status"><i class="fas fa-check"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="message-wrapper received" data-msg-id="3">
+            <div class="message-bubble">
+                <div>Sure! Which tournament are you interested in? We have several upcoming events including the PUBG Mobile Winter Cup and Solo Ranked Showdown.</div>
+                <div class="message-meta"><span class="message-time">10:33 AM</span></div>
+            </div>
+        </div>
+        <div class="message-wrapper sent" data-msg-id="4">
+            <div class="message-bubble">
+                <div>I'm interested in the Squad Royale Battle!</div>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='160' viewBox='0 0 280 160'%3E%3Crect fill='%231a1a2e' width='280' height='160'/%3E%3Ctext x='50%25' y='45%25' text-anchor='middle' fill='%2300bfff' font-size='40' font-family='Arial'%3E%F0%9F%93%B8%3C/text%3E%3Ctext x='50%25' y='70%25' text-anchor='middle' fill='%23888' font-size='14' font-family='Arial'%3EScreenshot%3C/text%3E%3C/svg%3E" alt="shared image" class="media-message">
+                <div class="message-meta">
+                    <span class="message-time">10:35 AM</span>
+                    <span class="message-status delivered"><i class="fas fa-check-double"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="message-wrapper received" data-msg-id="5">
+            <div class="message-bubble">
+                <div>Great choice! The Squad Royale Battle has 120 players and a total prize pool of Rs. 1,40,000. The entry fee is Rs. 199.</div>
+                <div class="message-meta"><span class="message-time">10:36 AM</span></div>
+            </div>
+        </div>
+        <div class="message-wrapper received" data-msg-id="6">
+            <div class="message-bubble">
+                <div>Check out this tournament trailer:</div>
+                <div class="media-message">
+                    <video controls><source src="#" type="video/mp4">Your browser does not support the video tag.</video>
+                    <div class="media-overlay"><i class="fas fa-play-circle"></i></div>
+                </div>
+                <div class="message-meta"><span class="message-time">10:37 AM</span></div>
+            </div>
+        </div>
+        <div class="message-wrapper sent" data-msg-id="7">
+            <div class="message-bubble">
+                <div>Awesome! I'll definitely join. How do I register?</div>
+                <div class="message-meta">
+                    <span class="message-time">10:38 AM</span>
+                    <span class="message-status seen"><i class="fas fa-check-double"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="message-wrapper received" data-msg-id="8">
+            <div class="message-bubble">
+                <div>Simply click the "Join Tournament" button on the tournament card in the Home section. Make sure you register before the deadline!</div>
+                <div class="message-meta"><span class="message-time">10:40 AM</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="media-preview-container" id="mediaPreviewContainer">
+        <img id="mediaPreview" class="media-preview" alt="Preview">
+        <video id="mediaVideoPreview" class="media-preview-video" controls></video>
+        <div class="remove-media-btn" id="removeMediaBtn" title="Remove media"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="chat-input-area">
+        <div class="input-actions">
+            <div class="input-action-btn" id="attachBtn" title="Add attachment"><i class="fas fa-paperclip"></i></div>
+            <div class="input-actions" id="attachMenu" style="display:none;gap:4px;">
+                <div class="input-action-btn" id="photoBtn" title="Send Photo"><i class="fas fa-image"></i></div>
+                <div class="input-action-btn" id="videoBtn" title="Send Video"><i class="fas fa-video"></i></div>
+            </div>
+        </div>
+        <div class="input-wrapper">
+            <textarea class="chat-input" id="chatInput" placeholder="Type a message..." rows="1"></textarea>
+        </div>
+        <button class="send-btn" id="sendBtn" disabled title="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+    <input type="file" id="photoInput" class="hidden-input" accept="image/*">
+    <input type="file" id="videoInput" class="hidden-input" accept="video/*">
+    <input type="file" id="fileInput" class="hidden-input">
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-box">
+            <div class="modal-title"><i class="fas fa-trash-alt"></i> Delete Message</div>
+            <div class="modal-message" id="modalMessage">Are you sure you want to delete this message? This will remove it for <strong>everyone</strong> in the chat.</div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="cancelDeleteBtn">Cancel</button>
+                <button class="modal-btn confirm-delete" id="confirmDeleteBtn">Delete for Everyone</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+    <div class="long-press-menu" id="longPressMenu">
+        <div class="long-press-item" id="longPressSelect"><i class="fas fa-check-circle"></i> Select</div>
+        <div class="long-press-divider"></div>
+        <div class="long-press-item delete" id="longPressDelete"><i class="fas fa-trash-alt"></i> Delete for Everyone</div>
+    </div>
+    <div class="fullscreen-viewer" id="fullscreenViewer">
+        <div class="fullscreen-close" id="fullscreenClose"><i class="fas fa-times"></i></div>
+        <div class="fullscreen-content" id="fullscreenContent"></div>
+        <div class="fullscreen-nav">
+            <div class="fullscreen-nav-btn" id="prevMedia"><i class="fas fa-chevron-left"></i></div>
+            <span class="fullscreen-counter" id="mediaCounter">1 / 1</span>
+            <div class="fullscreen-nav-btn" id="nextMedia"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </div>
+
+    <script>
+    (function(){function e(){const e=document.getElementById("particles"),t=30;for(let t=0;t<30;t++){const n=document.createElement("div");n.classList.add("particle"),n.style.width=n.style.height=Math.random()*4+1+"px",n.style.left=Math.random()*100+"vw",n.style.animationDuration=Math.random()*12+10+"s",n.style.animationDelay=Math.random()*8+"s",e.appendChild(n)}}e();
+
+    const chatInput=document.getElementById("chatInput"),sendBtn=document.getElementById("sendBtn"),chatContainer=document.getElementById("chatContainer"),attachBtn=document.getElementById("attachBtn"),attachMenu=document.getElementById("attachMenu"),photoBtn=document.getElementById("photoBtn"),videoBtn=document.getElementById("videoBtn"),photoInput=document.getElementById("photoInput"),videoInput=document.getElementById("videoInput"),mediaPreviewContainer=document.getElementById("mediaPreviewContainer"),mediaPreview=document.getElementById("mediaPreview"),mediaVideoPreview=document.getElementById("mediaVideoPreview"),removeMediaBtn=document.getElementById("removeMediaBtn"),selectionHeader=document.getElementById("selectionHeader"),selectedCount=document.getElementById("selectedCount"),cancelSelectionBtn=document.getElementById("cancelSelectionBtn"),deleteForEveryoneBtn=document.getElementById("deleteForEveryoneBtn"),deleteModal=document.getElementById("deleteModal"),cancelDeleteBtn=document.getElementById("cancelDeleteBtn"),confirmDeleteBtn=document.getElementById("confirmDeleteBtn"),adminStatus=document.getElementById("adminStatus"),toast=document.getElementById("toast"),toastMsg=document.getElementById("toastMsg"),longPressMenu=document.getElementById("longPressMenu"),longPressDelete=document.getElementById("longPressDelete");
+    let selectedMessages=new Set,currentMedia=null,msgIdCounter=9,longPressTimer=null,selectedMessageForDelete=null;
+
+    // Long press detection for mobile
+    function startLongPress(e) {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+            const rect = e.getBoundingClientRect();
+            longPressMenu.style.left = rect.left + "px";
+            longPressMenu.style.top = (rect.top - 60) + "px";
+            longPressMenu.classList.add("active");
+            selectedMessageForDelete = e;
+        }, 5000);
+    }
+
+    function cancelLongPress() {
+        clearTimeout(longPressTimer);
+        if (selectedMessageForDelete) {
+            longPressMenu.classList.remove("active");
+            selectedMessageForDelete = null;
+        }
+    }
+
+    chatInput.addEventListener("input",()=>{sendBtn.disabled=!chatInput.value.trim()&&!currentMedia;chatInput.style.height="auto";chatInput.style.height=Math.min(chatInput.scrollHeight,120)+"px"});
+    attachBtn.addEventListener("click",e=>{e.stopPropagation();attachMenu.style.display=attachMenu.style.display==="none"?"flex":"none"});
+    document.addEventListener("click",e=>{if(!e.target.closest(".input-actions")&&e.target!==attachBtn)attachMenu.style.display="none"});
+
+    photoBtn.addEventListener("click",()=>{photoInput.click();attachMenu.style.display="none"});
+    photoInput.addEventListener("change",function(){if(this.files&&this.files[0]){const reader=new FileReader();reader.onload=e=>{mediaPreview.src=e.target.result;mediaPreview.style.display="block";mediaVideoPreview.style.display="none";mediaPreviewContainer.classList.add("active");currentMedia="photo";sendBtn.disabled=false};reader.readAsDataURL(this.files[0])}});
+
+    videoBtn.addEventListener("click",()=>{videoInput.click();attachMenu.style.display="none"});
+    videoInput.addEventListener("change",function(){if(this.files&&this.files[0]){const url=URL.createObjectURL(this.files[0]);mediaVideoPreview.src=url;mediaVideoPreview.style.display="block";mediaPreview.style.display="none";mediaPreviewContainer.classList.add("active");currentMedia="video";sendBtn.disabled=false}});
+
+    removeMediaBtn.addEventListener("click",()=>{mediaPreviewContainer.classList.remove("active");mediaPreview.src="";mediaVideoPreview.src="";currentMedia=null;sendBtn.disabled=!chatInput.value.trim()});
+
+    sendBtn.addEventListener("click",sendMessage);
+    chatInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+
+    function sendMessage(){const text=chatInput.value.trim();if(!text&&!currentMedia)return;const msgWrapper=document.createElement("div");msgWrapper.className="message-wrapper sent";const msgId=msgIdCounter++;let content="";if(text&&(content+=`<div>${escapeHtml(text)}</div>`),currentMedia==="photo")content+=`<img src="${mediaPreview.src}" alt="shared image" class="media-message">`;else if(currentMedia==="video")content+=`<div class="media-message"><video controls><source src="${mediaVideoPreview.src}" type="video/mp4"></video><div class="media-overlay"><i class="fas fa-play-circle"></i></div></div>`;const time=new Date;content+=`<div class="message-meta"><span class="message-time">${time.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span><span class="message-status sent-status"><i class="fas fa-check"></i></span></div>`;msgWrapper.innerHTML=content;chatContainer.appendChild(msgWrapper);chatInput.value="";mediaPreviewContainer.classList.remove("active");mediaPreview.src="";mediaVideoPreview.src="";currentMedia=null;sendBtn.disabled=true;chatInput.style.height="auto";simulateAdminResponse(msgWrapper);setTimeout(()=>{const status=msgWrapper.querySelector(".message-status");status&&(status.className="message-status delivered",status.innerHTML='<i class="fas fa-check-double"></i>')},500);setTimeout(()=>{const status=msgWrapper.querySelector(".message-status");status&&(status.className="message-status seen",status.style.color="#00bfff")},1500)}
+
+    function escapeHtml(text){const div=document.createElement("div");div.appendChild(document.createTextNode(text));return div.innerHTML}
+
+    function simulateAdminResponse(userMsg){const responseMsg=document.createElement("div");responseMsg.className="message-wrapper received";const randomIndex=Math.floor(Math.random()*5);const responses=["Got it, thanks!","Interesting, tell me more.","I'll look into that for you.","Great question! Let me check.","Sure, I can help with that!"];const responseText=responses[randomIndex];const time=new Date;const delay=Math.floor(Math.random()*3000)+1000;setTimeout(()=>{adminStatus.classList.add("typing");const typingIndicator=document.createElement("div");typingIndicator.className="typing-indicator active";typingIndicator.innerHTML='<div class="typing-avatar">A</div><div class="typing-bubble"><span></span><span></span><span></span></div>';chatContainer.insertAdjacentElement("beforeend",typingIndicator);setTimeout(()=>{typingIndicator.remove();adminStatus.classList.remove("typing");const replyMsg=document.createElement("div");replyMsg.className="message-wrapper received";replyMsg.setAttribute("data-msg-id",msgIdCounter++);replyMsg.innerHTML=`<div class="message-bubble"><div>${responseText}</div><div class="message-meta"><span class="message-time">${time.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span></div></div>`;userMsg.parentNode.insertBefore(replyMsg,userMsg.nextSibling);window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},2500)},delay)}
+
+    // Right-click context menu for delete
+    chatContainer.addEventListener("contextmenu",e=>{e.preventDefault();const msgWrapper=e.target.closest(".message-wrapper");if(msgWrapper&&!selectionHeader.classList.contains("active")){showContextMenu(msgWrapper)}});
+
+    function showContextMenu(msgWrapper){const bubble=msgWrapper.querySelector(".message-bubble");if(!bubble)return;const menu=document.createElement("div");menu.className="context-menu";const rect=msgWrapper.getBoundingClientRect();Object.assign(menu.style,{position:"fixed",top:rect.top-50+"px",left:rect.left+"px",background:"rgba(15,15,25,0.95)",border:"1px solid rgba(0,191,255,0.3)",borderRadius:"10px",padding:"4px",zIndex:"9999",boxShadow:"0 4px 20px rgba(0,0,0,0.3)",display:"flex",flexDirection:"column",gap:"2px"});const selectItem=document.createElement("div");selectItem.textContent="Select Message";selectItem.style.cssText="padding:8px 16px;cursor:pointer;color:#00bfff;font-size:13px;border-radius:6px;display:flex;align-items:center;gap:8px;";selectItem.innerHTML='<i class="fas fa-check-circle"></i> Select';selectItem.addEventListener("mouseenter",()=>{selectItem.style.background="rgba(0,191,255,0.1)"});selectItem.addEventListener("mouseleave",()=>{selectItem.style.background="transparent"});selectItem.addEventListener("click",()=>{menu.remove();const msgId=msgWrapper.getAttribute("data-msg-id");if(selectedMessages.has(msgId)){selectedMessages.delete(msgId);msgWrapper.classList.remove("selected")}else{selectedMessages.add(msgId);msgWrapper.classList.add("selected")}selectedCount.textContent=selectedMessages.size;selectionHeader.classList.add("active");updateSelectionUI()});const deleteItem=document.createElement("div");deleteItem.textContent="Delete for Everyone";deleteItem.style.cssText="padding:8px 16px;cursor:pointer;color:#ff6b6b;font-size:13px;border-radius:6px;display:flex;align-items:center;gap:8px;";deleteItem.innerHTML='<i class="fas fa-trash-alt"></i> Delete for Everyone';deleteItem.addEventListener("mouseenter",()=>{deleteItem.style.background="rgba(255,50,50,0.1)"});deleteItem.addEventListener("mouseleave",()=>{deleteItem.style.background="transparent"});deleteItem.addEventListener("click",()=>{menu.remove();const msgId=msgWrapper.getAttribute("data-msg-id");if(selectedMessages.has(msgId)){selectedMessages.delete(msgId);msgWrapper.classList.remove("selected")}else{selectedMessages.add(msgId);msgWrapper.classList.add("selected")}selectedCount.textContent=selectedMessages.size;selectionHeader.classList.add("active");updateSelectionUI()});menu.appendChild(selectItem);menu.appendChild(deleteItem);document.body.appendChild(menu);setTimeout(()=>{document.addEventListener("click",function handler(e){if(!menu.contains(e.target)){menu.remove();document.removeEventListener("click",handler)}},{once:true})},100)}
+
+    // Long press for mobile
+    chatContainer.addEventListener("touchstart",e=>{const msgWrapper=e.target.closest(".message-wrapper");if(msgWrapper&&!selectionHeader.classList.contains("active")){startLongPress(msgWrapper)}});
+    chatContainer.addEventListener("touchend",cancelLongPress);
+    chatContainer.addEventListener("touchmove",cancelLongPress);
+
+    longPressDelete.addEventListener("click",()=>{if(selectedMessageForDelete){const msgId=selectedMessageForDelete.getAttribute("data-msg-id");selectedMessages.add(msgId);selectedMessageForDelete.classList.add("selected");selectedCount.textContent=selectedMessages.size;selectionHeader.classList.add("active");longPressMenu.classList.remove("active");selectedMessageForDelete=null}});
+
+    // Click to select/deselect messages
+    chatContainer.addEventListener("click",e=>{const msgWrapper=e.target.closest(".message-wrapper");if(!msgWrapper||selectionHeader.classList.contains("active"))return;const msgId=msgWrapper.getAttribute("data-msg-id");if(selectedMessages.has(msgId)){selectedMessages.delete(msgId);msgWrapper.classList.remove("selected")}else{selectedMessages.add(msgId);msgWrapper.classList.add("selected")}selectedCount.textContent=selectedMessages.size;selectionHeader.classList.toggle("active",selectedMessages.size>0)});
+
+    cancelSelectionBtn.addEventListener("click",()=>{selectedMessages.clear();document.querySelectorAll(".message-wrapper.selected").forEach(e=>e.classList.remove("selected"));selectionHeader.classList.remove("active");selectedCount.textContent=0});
+
+    deleteForEveryoneBtn.addEventListener("click",()=>{if(selectedMessages.size===0)return;deleteModal.classList.add("active");const msgText=selectedMessages.size>1?`${selectedMessages.size} messages`:"1 message";document.getElementById("modalMessage").innerHTML=`Are you sure you want to delete ${msgText}? This will remove them for <strong>everyone</strong> in the chat.`});
+
+    cancelDeleteBtn.addEventListener("click",()=>deleteModal.classList.remove("active"));
+
+    confirmDeleteBtn.addEventListener("click",()=>{selectedMessages.forEach(msgId=>{const msgWrapper=chatContainer.querySelector(`[data-msg-id="${msgId}"]`);if(msgWrapper){msgWrapper.classList.add("deleted");msgWrapper.querySelector(".message-bubble").innerHTML="<div style='opacity:.5;font-style:italic;text-align:center;'>This message was deleted</div>"}});selectedMessages.clear();selectionHeader.classList.remove("active");selectedCount.textContent=0;deleteModal.classList.remove("active");showToast("Messages deleted for everyone")});
+
+    deleteModal.addEventListener("click",e=>{if(e.target===deleteModal)deleteModal.classList.remove("active")});
+
+    function showToast(message){toast.classList.add("show");toastMsg.textContent=message;setTimeout(()=>toast.classList.remove("show"),3000)}
+
+    function updateSelectionUI(){document.querySelectorAll(".message-wrapper.selected").forEach(e=>{const count=selectedMessages.size;e.classList.toggle("selected",selectedMessages.has(e.getAttribute("data-msg-id")))});selectedCount.textContent=selectedMessages.size}
+
+    // Simulate admin typing indicator
+    let typingTimeout;
+    chatContainer.addEventListener("DOMNodeInserted",()=>{clearTimeout(typingTimeout);adminStatus.classList.add("typing");typingTimeout=setTimeout(()=>adminStatus.classList.remove("typing"),2500)});
+
+    // Fullscreen media viewer
+    const fullscreenViewer = document.getElementById("fullscreenViewer");
+    const fullscreenContent = document.getElementById("fullscreenContent");
+    const fullscreenClose = document.getElementById("fullscreenClose");
+    const prevMedia = document.getElementById("prevMedia");
+    const nextMedia = document.getElementById("nextMedia");
+    const mediaCounter = document.getElementById("mediaCounter");
+    
+    let mediaItems = [];
+    let currentMediaIndex = 0;
+    
+    // Collect all media from messages
+    function collectMedia() {
+        mediaItems = [];
+        document.querySelectorAll(".media-message").forEach((el, index) => {
+            mediaItems.push({
+                element: el,
+                type: el.tagName === "IMG" ? "image" : "video",
+                src: el.tagName === "IMG" ? el.src : el.querySelector("video")?.src || ""
+            });
+        });
+    }
+    
+    // Open fullscreen for media
+    chatContainer.addEventListener("click", e => {
+        const media = e.target.closest(".media-message");
+        if (!media) return;
+        
+        collectMedia();
+        const clickedSrc = media.tagName === "IMG" ? media.src : media.querySelector("video")?.src;
+        currentMediaIndex = mediaItems.findIndex(item => item.src === clickedSrc);
+        
+        if (currentMediaIndex === -1) return;
+        
+        showFullscreenMedia(currentMediaIndex);
+    });
+    
+    function showFullscreenMedia(index) {
+        const item = mediaItems[index];
+        fullscreenContent.innerHTML = "";
+        
+        if (item.type === "image") {
+            const img = document.createElement("img");
+            img.src = item.src;
+            fullscreenContent.appendChild(img);
+        } else {
+            const video = document.createElement("video");
+            video.controls = true;
+            video.autoplay = true;
+            const source = document.createElement("source");
+            source.src = item.src;
+            source.type = "video/mp4";
+            video.appendChild(source);
+            fullscreenContent.appendChild(video);
+        }
+        
+        mediaCounter.textContent = `${index + 1} / ${mediaItems.length}`;
+        fullscreenViewer.classList.add("active");
+    }
+    
+    fullscreenClose.addEventListener("click", () => {
+        fullscreenViewer.classList.remove("active");
+        fullscreenContent.innerHTML = "";
+    });
+    
+    prevMedia.addEventListener("click", () => {
+        if (mediaItems.length === 0) return;
+        currentMediaIndex = (currentMediaIndex - 1 + mediaItems.length) % mediaItems.length;
+        showFullscreenMedia(currentMediaIndex);
+    });
+    
+    nextMedia.addEventListener("click", () => {
+        if (mediaItems.length === 0) return;
+        currentMediaIndex = (currentMediaIndex + 1) % mediaItems.length;
+        showFullscreenMedia(currentMediaIndex);
+    });
+    
+    // Close on click outside
+    fullscreenViewer.addEventListener("click", e => {
+        if (e.target === fullscreenViewer) {
+            fullscreenViewer.classList.remove("active");
+            fullscreenContent.innerHTML = "";
+        }
+    });
+    
+    // Keyboard navigation
+    document.addEventListener("keydown", e => {
+        if (!fullscreenViewer.classList.contains("active")) return;
+        if (e.key === "Escape") {
+            fullscreenViewer.classList.remove("active");
+            fullscreenContent.innerHTML = "";
+        } else if (e.key === "ArrowLeft") {
+            prevMedia.click();
+        } else if (e.key === "ArrowRight") {
+            nextMedia.click();
+        }
+    });
+    })();
+    </script>
+
+    <!-- ===== BOTTOM NAVBAR ===== -->
+    <div class="bottom-navbar">
+        <a href="home.html" class="nav-item" id="navHome">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="chat.html" class="nav-item active" id="navChat">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+        </a>
+        <a href="history.html" class="nav-item" id="navHistory">
+            <i class="fas fa-clock-rotate-left"></i>
+            <span>History</span>
+        </a>
+    </div>
+</body>
+</html>
